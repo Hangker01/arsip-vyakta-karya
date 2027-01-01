@@ -200,7 +200,7 @@ document.getElementById('saveGasBtn').addEventListener('click', async () => {
     gasUrl = validUrl;
     localStorage.setItem(GAS_STORAGE_KEY, gasUrl);
     updateConnectionUI();
-    allFiles = data.files || [];
+    allFiles = Array.isArray(data.files) ? data.files : [];
     syncView();
     gasTestResult.style.background = '#dcfce7';
     gasTestResult.style.borderColor = '#86efac';
@@ -254,9 +254,20 @@ document.getElementById('refreshBtn').addEventListener('click', async () => {
   showToast(gasUrl ? 'Arsip disinkronkan dari Google Drive.' : 'Data demo berhasil dimuat ulang.', 'info');
 });
 
+function resetFilters() {
+  activeDivisi = 'ALL';
+  const searchEl = document.getElementById('searchInput');
+  if (searchEl) searchEl.value = '';
+  document.querySelectorAll('.filter-btn').forEach((b) => {
+    b.classList.toggle('active', b.dataset.divisi === 'ALL');
+  });
+  renderFiles();
+}
+
 async function fetchFiles() {
   const listEl = document.getElementById('fileList');
   if (!gasUrl) {
+    if (!allFiles.length) allFiles = [...DEMO_FILES];
     syncView();
     return;
   }
@@ -267,7 +278,7 @@ async function fetchFiles() {
     const validUrl = normalizeGasUrl(gasUrl);
     const data = await fetchGasJson(`${validUrl}?action=list&_=${Date.now()}`);
     if (data.status === 'ok') {
-      allFiles = data.files || [];
+      allFiles = Array.isArray(data.files) ? data.files : [];
       syncView();
     } else {
       throw new Error(data.message || 'Respons server tidak valid');
@@ -311,6 +322,7 @@ function renderFiles() {
         <td colspan="5" class="empty-state">
           <strong>Tidak ada dokumen ditemukan</strong>
           <span>Coba ubah kata kunci pencarian atau pilih filter divisi lain.</span>
+          <button type="button" class="btn-ghost" onclick="resetFilters()">Reset Filter</button>
         </td>
       </tr>
     `;
