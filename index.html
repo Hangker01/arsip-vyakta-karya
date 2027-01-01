@@ -4,13 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>E-Arsip • Kabinet Vyakta Karya</title>
-  <!-- Google Font Plus Jakarta Sans -->
+  <link rel="icon" type="image/jpeg" href="logo.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
@@ -45,18 +43,21 @@
 </head>
 <body class="text-stone-800 min-h-screen flex flex-col font-sans antialiased">
 
-  <!-- Sticky Floating Glass Navbar -->
   <header class="sticky top-0 z-30 bg-vkDark/95 backdrop-blur-md border-b border-vkGold/20 text-white shadow-lg">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <!-- Logo SVG Emblem -->
-        <button
-          id="logoTrigger"
-          type="button"
-          title="Lihat Logo Kabinet Vyakta Karya"
-          class="w-11 h-11 rounded-2xl overflow-hidden bg-[#f4efe6] ring-2 ring-vkGold/70 shadow-md flex items-center justify-center shrink-0 hover:scale-105 transition focus:outline-none focus:ring-2 focus:ring-vkGoldSoft"
+        <!-- Ganti src="logo.jpeg" sesuai nama file logomu; fallback otomatis ke SVG -->
+        <div
+          title="Kabinet Vyakta Karya"
+          class="w-11 h-11 rounded-2xl overflow-hidden bg-[#f4efe6] ring-2 ring-vkGold/70 shadow-md flex items-center justify-center shrink-0"
         >
-          <svg viewBox="0 0 80 80" class="w-9 h-9 text-vkDark" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Emblem Vyakta Karya">
+          <img
+            src="logo.jpeg"
+            alt="Logo Kabinet Vyakta Karya"
+            class="w-full h-full object-cover object-top scale-125"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+          <svg viewBox="0 0 80 80" class="hidden w-9 h-9 text-vkDark" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Emblem Vyakta Karya">
             <path d="M12 60c9-4 19-4 28 1 9-5 19-5 28-1v7c-9-4-19-4-28 1-9-5-19-5-28-1v-7Z" fill="#1f1208" fill-opacity="0.08" />
             <path d="M40 61v7" />
             <path d="M16 57c8-3 16-3 24 1 8-4 16-4 24-1" stroke-width="1.6" />
@@ -71,7 +72,7 @@
             <circle cx="31" cy="29" r="2.2" fill="#d4af37" stroke="none" />
             <circle cx="49" cy="29" r="2.2" fill="#d4af37" stroke="none" />
           </svg>
-        </button>
+        </div>
 
         <div class="min-w-0">
           <div class="flex items-center gap-2">
@@ -84,7 +85,6 @@
         </div>
       </div>
 
-      <!-- Segmented Nav Pill (Desktop) -->
       <nav class="hidden sm:flex items-center bg-white/10 p-1 rounded-xl border border-white/10">
         <button data-tab="daftar" class="tab-btn flex items-center gap-1.5 bg-vkGold text-vkDark font-bold text-xs px-4 py-2 rounded-lg transition">
           <i data-lucide="folder-archive" class="w-3.5 h-3.5"></i> Daftar Arsip
@@ -94,14 +94,12 @@
         </button>
       </nav>
 
-      <!-- Jam Digital 24-Jam WIB Real-Time -->
       <div class="text-right shrink-0">
         <div id="clock" class="text-sm sm:text-base font-bold font-mono text-vkGoldSoft tracking-wider leading-none">00:00:00 WIB</div>
         <div id="dateText" class="text-[10px] text-amber-100/65 mt-1 hidden sm:block">Memuat tanggal...</div>
       </div>
     </div>
 
-    <!-- Tab Bar 2 Kolom (Mobile) -->
     <div class="sm:hidden grid grid-cols-2 border-t border-white/10 bg-vkBrown/70">
       <button data-tab="daftar" class="tab-btn-mobile py-2.5 text-xs font-bold text-vkGoldSoft border-b-2 border-vkGold flex items-center justify-center gap-1.5 transition">
         <i data-lucide="folder-archive" class="w-3.5 h-3.5"></i> Daftar Arsip
@@ -113,7 +111,6 @@
   </header>
 
   <main class="max-w-6xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
-    <!-- Hero Banner Gradasi Espresso-to-Brown -->
     <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-vkDark via-vkBrown to-[#5a3518] text-white p-6 sm:p-8 shadow-xl">
       <div class="absolute -right-16 -top-16 w-60 h-60 rounded-full bg-vkGold/20 blur-3xl pointer-events-none"></div>
       <div class="absolute -left-12 -bottom-16 w-52 h-52 rounded-full bg-amber-500/10 blur-2xl pointer-events-none"></div>
@@ -158,7 +155,6 @@
       </div>
     </section>
 
-    <!-- TAB 1: DAFTAR ARSIP -->
     <section id="tab-daftar" class="tab-panel space-y-5">
       <div class="bg-white/90 backdrop-blur-sm border border-stone-200/80 rounded-2xl p-3.5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div id="filterButtons" class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
@@ -186,7 +182,6 @@
         </div>
       </div>
 
-      <!-- Grid Kartu Dokumen Responsif -->
       <div id="fileList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <div class="col-span-full bg-white border border-stone-200 rounded-2xl p-10 text-center text-sm text-stone-500">
           Memuat arsip dokumen...
@@ -194,7 +189,6 @@
       </div>
     </section>
 
-    <!-- TAB 2: UNGGAH DOKUMEN -->
     <section id="tab-unggah" class="tab-panel hidden max-w-2xl mx-auto">
       <div class="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-sm">
         <div class="flex items-center gap-3 mb-6">
@@ -246,43 +240,12 @@
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="border-t border-stone-200/80 bg-white/70 backdrop-blur-sm py-4 text-center text-xs text-stone-500">
     Kabinet Vyakta Karya • Sistem E-Arsip Terintegrasi Google Drive
   </footer>
 
-  <!-- Toast Notification Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none px-4 sm:px-0"></div>
 
-  <!-- Modal Preview Logo -->
-  <div id="logoModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm items-center justify-center p-4">
-    <div class="bg-[#f4efe6] border border-stone-300 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
-      <div class="w-full aspect-square rounded-2xl bg-white border border-stone-200 flex items-center justify-center p-6 shadow-inner">
-        <svg viewBox="0 0 120 120" class="w-48 h-48 text-vkDark" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-label="Logo Besar Kabinet Vyakta Karya">
-          <path d="M18 90c13-6 28-6 42 2 14-8 29-8 42-2v10c-13-6-28-6-42 2-14-8-29-8-42-2V90Z" fill="#1f1208" fill-opacity="0.08" />
-          <path d="M60 92v10" />
-          <path d="M24 85c12-5 24-5 36 2 12-7 24-7 36-2" stroke-width="2.2" />
-          <path d="M60 87V48" stroke-width="3" />
-          <path d="M34 60c7 0 9 18 15 18 5 0 7-13 9-21" stroke-width="2.8" />
-          <path d="M66 56v22m0-12l18-15m-13 9l15 16" stroke-width="2.8" />
-          <path d="M60 48c-3-12-15-18-24-18 3 12 12 18 24 18Z" fill="#d4af37" fill-opacity="0.3" />
-          <path d="M60 48c3-12 15-18 24-18-3 12-12 18-24 18Z" fill="#d4af37" fill-opacity="0.3" />
-          <path d="M60 36c-9-8-10-18 0-24 10 6 9 16 0 24Z" fill="#3b2210" fill-opacity="0.18" />
-          <path d="M44 33c-9-1-15-7-15-15 9 1 15 7 15 15Z" fill="#d4af37" fill-opacity="0.38" />
-          <path d="M76 33c9-1 15-7 15-15-9 1-15 7-15 15Z" fill="#d4af37" fill-opacity="0.38" />
-          <circle cx="47" cy="43" r="3" fill="#d4af37" stroke="none" />
-          <circle cx="73" cy="43" r="3" fill="#d4af37" stroke="none" />
-        </svg>
-      </div>
-      <p class="font-extrabold text-vkDark tracking-wide mt-4">KABINET VYAKTA KARYA</p>
-      <p class="text-xs text-stone-600 mt-0.5">Manifestasi Kreativitas, Wujud Nyata Karya</p>
-      <button id="closeLogoModal" type="button" class="mt-5 w-full bg-vkDark hover:bg-vkBrown text-vkGoldSoft text-sm font-bold py-2.5 rounded-xl transition">
-        Tutup
-      </button>
-    </div>
-  </div>
-
-  <!-- Modal Konfirmasi Hapus -->
   <div id="deleteModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm items-center justify-center p-4">
     <div class="bg-white border border-stone-200 rounded-3xl max-w-sm w-full p-6 shadow-2xl">
       <div class="w-11 h-11 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mb-3">
@@ -303,7 +266,6 @@
     </div>
   </div>
 
-  <!-- Modal Pengaturan Koneksi Google Apps Script (GAS) -->
   <div id="gasModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm items-center justify-center p-4">
     <div class="bg-white border border-stone-200 rounded-3xl max-w-lg w-full p-6 shadow-2xl">
       <div class="flex items-start justify-between gap-3 mb-4">
@@ -347,7 +309,6 @@
     </div>
   </div>
 
-  <!-- Modal Panduan & Kode Code.gs -->
   <div id="codeModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm items-center justify-center p-4">
     <div class="bg-white border border-stone-200 rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="flex items-start justify-between gap-3 p-5 sm:p-6 border-b border-stone-100">
@@ -463,7 +424,6 @@ function jsonResponse(obj) {
     </div>
   </div>
 
-  <!-- Logika JavaScript Terpisah -->
   <script src="app.js"></script>
 </body>
 </html>
