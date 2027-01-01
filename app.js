@@ -20,6 +20,31 @@ let activeDivisi = 'ALL';
 let pendingDeleteId = null;
 let gasUrl = (localStorage.getItem(GAS_STORAGE_KEY) || '').trim();
 
+// --- Helper Koneksi GAS ---
+function normalizeGasUrl(raw) {
+  const url = String(raw || '').trim();
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/i.test(url)) {
+    throw new Error('URL harus berformat https://script.google.com/macros/s/.../exec');
+  }
+  return url;
+}
+
+async function fetchGasJson(url, options = {}) {
+  const res = await fetch(url, {
+    cache: 'no-store',
+    ...options
+  });
+  const text = await res.text();
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}: ${text.slice(0, 140)}`);
+  }
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new Error('Respons bukan JSON (cek izin akses Web App "Anyone" & doGet)');
+  }
+}
+
 // --- Status Koneksi Google Drive ---
 function updateConnectionUI() {
   const badge = document.getElementById('connectionBadge');
@@ -105,23 +130,6 @@ document.querySelectorAll('.tab-btn, .tab-btn-mobile').forEach(btn => {
   btn.addEventListener('click', () => switchTab(btn.dataset.tab));
 });
 
-// --- Modal Preview Logo ---
-const logoModal = document.getElementById('logoModal');
-document.getElementById('logoTrigger')?.addEventListener('click', () => {
-  logoModal.classList.remove('hidden');
-  logoModal.classList.add('flex');
-});
-document.getElementById('closeLogoModal')?.addEventListener('click', () => {
-  logoModal.classList.add('hidden');
-  logoModal.classList.remove('flex');
-});
-logoModal?.addEventListener('click', (e) => {
-  if (e.target === logoModal) {
-    logoModal.classList.add('hidden');
-    logoModal.classList.remove('flex');
-  }
-});
-
 // --- Modal Konfirmasi Hapus ---
 const deleteModal = document.getElementById('deleteModal');
 function openDeleteModal(id, name) {
@@ -152,12 +160,11 @@ document.getElementById('confirmDeleteBtn').addEventListener('click', async () =
     confirmBtn.disabled = true;
     confirmBtn.textContent = 'Menghapus...';
     try {
-      const res = await fetch(gasUrl, {
+      const data = await fetchGasJson(gasUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ action: 'delete', id: targetId })
       });
-      const data = await res.json();
       if (data.status !== 'ok') {
         throw new Error(data.message || 'Gagal menghapus dari Google Drive');
       }
@@ -215,12 +222,13 @@ document.getElementById('saveGasBtn').addEventListener('click', async () => {
   gasTestResult.textContent = 'Menguji koneksi ke Google Apps Script...';
 
   try {
-    const res = await fetch(`${candidate}?action=list`);
-    const data = await res.json();
+    const validUrl = normalizeGasUrl(candidate);
+    const endpoint = `${validUrl}?action=list&_=${Date.now()}`;
+    const data = await fetchGasJson(endpoint);
     if (data.status !== 'ok') {
       throw new Error(data.message || 'Respons tidak valid dari GAS');
     }
-    gasUrl = candidate;
+    gasUrl = validUrl;
     localStorage.setItem(GAS_STORAGE_KEY, gasUrl);
     updateConnectionUI();
     allFiles = data.files || [];
@@ -304,8 +312,8 @@ async function fetchFiles() {
   `;
 
   try {
-    const res = await fetch(`${gasUrl}?action=list`);
-    const data = await res.json();
+    const validUrl = normalizeGasUrl(gasUrl);
+    const data = await fetchGasJson(`${validUrl}?action=list&_=${Date.now()}`);
     if (data.status === 'ok') {
       allFiles = data.files || [];
       syncView();
@@ -465,7 +473,7 @@ document.getElementById('uploadForm').addEventListener('submit', (e) => {
     reader.onload = async () => {
       const base64 = String(reader.result).split(',')[1];
       try {
-        const res = await fetch(gasUrl, {
+        const data = await fetchGasJson(gasUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
@@ -476,7 +484,6 @@ document.getElementById('uploadForm').addEventListener('submit', (e) => {
             base64
           })
         });
-        const data = await res.json();
         if (data.status !== 'ok') {
           throw new Error(data.message || 'Gagal mengunggah ke Drive');
         }
