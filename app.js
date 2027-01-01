@@ -35,20 +35,16 @@ async function fetchGasJson(url, options = {}) {
 
 function updateConnectionUI() {
   const badge = document.getElementById('connectionBadge');
-  const dot = document.getElementById('connectionDot');
   const label = document.getElementById('connectionLabel');
   const uploadHint = document.getElementById('uploadModeHint');
-
-  if (!badge || !dot || !label) return;
+  if (!badge || !label) return;
 
   if (gasUrl) {
-    badge.className = 'inline-flex items-center gap-2 text-[11px] font-bold tracking-wide uppercase text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full shrink-0';
-    dot.className = 'w-2 h-2 rounded-full bg-emerald-600';
+    badge.className = 'status-pill connected';
     label.textContent = 'Terhubung Google Drive';
     if (uploadHint) uploadHint.textContent = 'Berkas akan langsung diunggah ke folder Google Drive.';
   } else {
-    badge.className = 'inline-flex items-center gap-2 text-[11px] font-bold tracking-wide uppercase text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full shrink-0';
-    dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+    badge.className = 'status-pill demo';
     label.textContent = 'Mode Demo';
     if (uploadHint) uploadHint.textContent = 'Mode Demo: berkas akan disimulasikan masuk ke daftar arsip.';
   }
@@ -61,26 +57,33 @@ function refreshIcons() {
 function showToast(message, type = 'info') {
   const container = document.getElementById('toastContainer');
   if (!container) return;
-  const styles = {
-    success: 'bg-ink text-goldSoft border-gold/40',
-    info: 'bg-surface text-stone-800 border-stone-200',
-    error: 'bg-red-600 text-white border-red-700'
-  };
   const el = document.createElement('div');
-  el.className = `pointer-events-auto flex items-center gap-2 px-4 py-3 rounded-2xl border shadow-xl text-xs font-semibold transition-opacity duration-300 ${styles[type] || styles.info}`;
-  el.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i><span>${escapeHtml(message)}</span>`;
+  el.className = `toast ${type === 'error' ? 'error' : ''}`;
+  el.textContent = message;
   container.appendChild(el);
-  refreshIcons();
   setTimeout(() => {
     el.style.opacity = '0';
-    setTimeout(() => el.remove(), 300);
-  }, 2800);
+    el.style.transition = 'opacity 0.25s ease';
+    setTimeout(() => el.remove(), 260);
+  }, 2600);
 }
 
 function updateClock() {
   const now = new Date();
-  const timeStr = now.toLocaleTimeString('id-ID', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
-  const dateStr = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const timeStr = now.toLocaleTimeString('id-ID', {
+    timeZone: 'Asia/Jakarta',
+    hour12: false,
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+  });
+  const dateStr = now.toLocaleDateString('id-ID', {
+    timeZone: 'Asia/Jakarta',
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
   const clockEl = document.getElementById('clock');
   const dateEl = document.getElementById('dateText');
   if (clockEl) clockEl.textContent = `${timeStr} WIB`;
@@ -90,25 +93,18 @@ setInterval(updateClock, 1000);
 updateClock();
 
 function switchTab(tabName) {
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-  document.getElementById(`tab-${tabName}`)?.classList.remove('hidden');
-
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    const active = btn.dataset.tab === tabName;
-    btn.className = active
-      ? 'tab-btn bg-ink text-goldSoft text-xs font-bold px-4 py-1.5 rounded-lg transition'
-      : 'tab-btn text-stone-700 hover:text-ink hover:bg-white/70 text-xs font-semibold px-4 py-1.5 rounded-lg transition';
+  document.querySelectorAll('.tab-panel').forEach((panel) => {
+    panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
   });
-
-  document.querySelectorAll('.tab-btn-mobile').forEach(btn => {
-    const active = btn.dataset.tab === tabName;
-    btn.className = active
-      ? 'tab-btn-mobile py-2.5 text-xs font-bold text-ink border-b-2 border-ink'
-      : 'tab-btn-mobile py-2.5 text-xs font-medium text-stone-600 border-b-2 border-transparent';
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.tab === tabName);
+  });
+  document.querySelectorAll('.tab-btn-mobile').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.tab === tabName);
   });
 }
 
-document.querySelectorAll('.tab-btn, .tab-btn-mobile').forEach(btn => {
+document.querySelectorAll('.tab-btn, .tab-btn-mobile').forEach((btn) => {
   btn.addEventListener('click', () => switchTab(btn.dataset.tab));
 });
 
@@ -116,21 +112,21 @@ const deleteModal = document.getElementById('deleteModal');
 function openDeleteModal(id, name) {
   pendingDeleteId = id;
   document.getElementById('deleteFileName').textContent = `"${name}"`;
-  deleteModal.classList.remove('hidden');
-  deleteModal.classList.add('flex');
+  deleteModal.classList.add('open');
 }
 function closeDeleteModal() {
   pendingDeleteId = null;
-  deleteModal.classList.add('hidden');
-  deleteModal.classList.remove('flex');
+  deleteModal.classList.remove('open');
 }
 document.getElementById('cancelDeleteBtn').addEventListener('click', closeDeleteModal);
-deleteModal.addEventListener('click', (e) => { if (e.target === deleteModal) closeDeleteModal(); });
+deleteModal.addEventListener('click', (e) => {
+  if (e.target === deleteModal) closeDeleteModal();
+});
 
 document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
   if (!pendingDeleteId) return;
   const targetId = pendingDeleteId;
-  const target = allFiles.find(f => f.id === targetId);
+  const target = allFiles.find((f) => f.id === targetId);
   const confirmBtn = document.getElementById('confirmDeleteBtn');
 
   if (gasUrl) {
@@ -153,7 +149,7 @@ document.getElementById('confirmDeleteBtn').addEventListener('click', async () =
       confirmBtn.textContent = 'Ya, Hapus';
     }
   } else {
-    allFiles = allFiles.filter(f => f.id !== targetId);
+    allFiles = allFiles.filter((f) => f.id !== targetId);
     closeDeleteModal();
     syncView();
     if (target) showToast(`"${target.name}" dipindahkan ke sampah (Mode Demo).`, 'success');
@@ -166,28 +162,35 @@ const gasTestResult = document.getElementById('gasTestResult');
 
 function openGasModal() {
   gasUrlInput.value = gasUrl;
-  gasTestResult.className = 'hidden text-xs rounded-xl px-3.5 py-2.5 border font-medium';
-  gasModal.classList.remove('hidden');
-  gasModal.classList.add('flex');
+  gasTestResult.className = 'status-box hidden';
+  gasModal.classList.add('open');
 }
 function closeGasModal() {
-  gasModal.classList.add('hidden');
-  gasModal.classList.remove('flex');
+  gasModal.classList.remove('open');
 }
 document.getElementById('openGasModalBtn').addEventListener('click', openGasModal);
 document.getElementById('closeGasModalBtn').addEventListener('click', closeGasModal);
-gasModal.addEventListener('click', (e) => { if (e.target === gasModal) closeGasModal(); });
+gasModal.addEventListener('click', (e) => {
+  if (e.target === gasModal) closeGasModal();
+});
 
 document.getElementById('saveGasBtn').addEventListener('click', async () => {
   const candidate = gasUrlInput.value.trim();
   if (!candidate) {
-    gasTestResult.className = 'text-xs rounded-xl px-3.5 py-2.5 border font-medium bg-red-50 border-red-200 text-red-700';
+    gasTestResult.className = 'status-box';
+    gasTestResult.style.background = '#fef2f2';
+    gasTestResult.style.borderColor = '#fecaca';
+    gasTestResult.style.color = '#991b1b';
     gasTestResult.textContent = 'Masukkan URL Web App Google Apps Script terlebih dahulu.';
     return;
   }
+
   const saveBtn = document.getElementById('saveGasBtn');
   saveBtn.disabled = true;
-  gasTestResult.className = 'text-xs rounded-xl px-3.5 py-2.5 border font-medium bg-amber-50 border-amber-200 text-espresso';
+  gasTestResult.className = 'status-box';
+  gasTestResult.style.background = '#fef3c7';
+  gasTestResult.style.borderColor = '#fcd34d';
+  gasTestResult.style.color = '#78350f';
   gasTestResult.textContent = 'Menguji koneksi ke Google Apps Script...';
 
   try {
@@ -199,11 +202,15 @@ document.getElementById('saveGasBtn').addEventListener('click', async () => {
     updateConnectionUI();
     allFiles = data.files || [];
     syncView();
-    gasTestResult.className = 'text-xs rounded-xl px-3.5 py-2.5 border font-medium bg-emerald-50 border-emerald-200 text-emerald-800';
+    gasTestResult.style.background = '#dcfce7';
+    gasTestResult.style.borderColor = '#86efac';
+    gasTestResult.style.color = '#14532d';
     gasTestResult.textContent = `Berhasil terhubung! Ditemukan ${allFiles.length} dokumen di Google Drive.`;
     showToast('Terhubung ke Google Drive!', 'success');
   } catch (err) {
-    gasTestResult.className = 'text-xs rounded-xl px-3.5 py-2.5 border font-medium bg-red-50 border-red-200 text-red-700';
+    gasTestResult.style.background = '#fef2f2';
+    gasTestResult.style.borderColor = '#fecaca';
+    gasTestResult.style.color = '#991b1b';
     gasTestResult.textContent = `Gagal terhubung: ${err.message}`;
     showToast('Gagal terhubung ke GAS.', 'error');
   } finally {
@@ -218,25 +225,19 @@ document.getElementById('disconnectGasBtn').addEventListener('click', () => {
   allFiles = [...DEMO_FILES];
   updateConnectionUI();
   syncView();
-  gasTestResult.className = 'text-xs rounded-xl px-3.5 py-2.5 border font-medium bg-stone-100 border-stone-200 text-stone-700';
+  gasTestResult.className = 'status-box';
+  gasTestResult.style.background = '#f5f5f4';
+  gasTestResult.style.borderColor = '#d6d3d1';
+  gasTestResult.style.color = '#292524';
   gasTestResult.textContent = 'Koneksi diputuskan. Aplikasi kembali ke Mode Demo.';
   showToast('Beralih ke Mode Demo.', 'info');
 });
 
 const codeModal = document.getElementById('codeModal');
-document.getElementById('openCodeModalBtn').addEventListener('click', () => {
-  codeModal.classList.remove('hidden');
-  codeModal.classList.add('flex');
-});
-document.getElementById('closeCodeModalBtn').addEventListener('click', () => {
-  codeModal.classList.add('hidden');
-  codeModal.classList.remove('flex');
-});
+document.getElementById('openCodeModalBtn').addEventListener('click', () => codeModal.classList.add('open'));
+document.getElementById('closeCodeModalBtn').addEventListener('click', () => codeModal.classList.remove('open'));
 codeModal.addEventListener('click', (e) => {
-  if (e.target === codeModal) {
-    codeModal.classList.add('hidden');
-    codeModal.classList.remove('flex');
-  }
+  if (e.target === codeModal) codeModal.classList.remove('open');
 });
 
 document.getElementById('copyCodeBtn').addEventListener('click', () => {
@@ -260,7 +261,7 @@ async function fetchFiles() {
     return;
   }
 
-  listEl.innerHTML = '<tr><td colspan="5" class="py-12 px-4 text-center text-sm text-stone-500">Menyinkronkan arsip dari Google Drive...</td></tr>';
+  listEl.innerHTML = '<tr><td colspan="5" class="empty-state"><strong>Menyinkronkan arsip...</strong><span>Mengambil daftar berkas dari Google Drive.</span></td></tr>';
 
   try {
     const validUrl = normalizeGasUrl(gasUrl);
@@ -272,7 +273,7 @@ async function fetchFiles() {
       throw new Error(data.message || 'Respons server tidak valid');
     }
   } catch (err) {
-    listEl.innerHTML = `<tr><td colspan="5" class="py-10 px-4 text-center text-sm text-red-700 bg-red-50">Gagal terhubung ke Google Apps Script: ${escapeHtml(err.message)}</td></tr>`;
+    listEl.innerHTML = `<tr><td colspan="5" class="empty-state"><strong>Gagal terhubung ke GAS</strong><span>${escapeHtml(err.message)}</span></td></tr>`;
     showToast('Gagal sinkronisasi dengan Google Drive.', 'error');
   }
 }
@@ -284,19 +285,19 @@ function syncView() {
 
 function getFileIcon(name) {
   const ext = (name.split('.').pop() || '').toLowerCase();
-  if (ext === 'pdf') return { icon: 'file-text', cls: 'bg-red-50 text-red-600 border-red-200' };
-  if (['xls', 'xlsx', 'csv'].includes(ext)) return { icon: 'file-spreadsheet', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
-  if (['doc', 'docx'].includes(ext)) return { icon: 'file-type', cls: 'bg-blue-50 text-blue-700 border-blue-200' };
-  if (['ppt', 'pptx'].includes(ext)) return { icon: 'presentation', cls: 'bg-orange-50 text-orange-600 border-orange-200' };
-  if (['png', 'jpg', 'jpeg', 'webp'].includes(ext)) return { icon: 'image', cls: 'bg-purple-50 text-purple-600 border-purple-200' };
-  return { icon: 'file', cls: 'bg-amber-50 text-espresso border-amber-200' };
+  if (ext === 'pdf') return 'file-text';
+  if (['xls', 'xlsx', 'csv'].includes(ext)) return 'file-spreadsheet';
+  if (['doc', 'docx'].includes(ext)) return 'file-type';
+  if (['ppt', 'pptx'].includes(ext)) return 'presentation';
+  if (['png', 'jpg', 'jpeg', 'webp'].includes(ext)) return 'image';
+  return 'file';
 }
 
 function renderFiles() {
   const query = document.getElementById('searchInput').value.trim().toLowerCase();
   const listEl = document.getElementById('fileList');
 
-  const filtered = allFiles.filter(f => {
+  const filtered = allFiles.filter((f) => {
     const matchDiv = activeDivisi === 'ALL' || (f.divisi || 'Umum') === activeDivisi;
     const matchName = f.name.toLowerCase().includes(query);
     return matchDiv && matchName;
@@ -307,56 +308,48 @@ function renderFiles() {
   if (filtered.length === 0) {
     listEl.innerHTML = `
       <tr>
-        <td colspan="5" class="py-12 px-4 text-center">
-          <p class="text-sm font-bold text-ink">Tidak ada dokumen ditemukan</p>
-          <p class="text-xs text-stone-500 mt-1">Coba ubah kata kunci pencarian atau pilih filter divisi lain.</p>
+        <td colspan="5" class="empty-state">
+          <strong>Tidak ada dokumen ditemukan</strong>
+          <span>Coba ubah kata kunci pencarian atau pilih filter divisi lain.</span>
         </td>
       </tr>
     `;
     return;
   }
 
-  listEl.innerHTML = filtered.map(f => {
-    const meta = getFileIcon(f.name);
-    const openBtn = f.url
-      ? `<a href="${escapeHtml(f.url)}" target="_blank" rel="noopener" class="inline-flex items-center justify-center p-2 rounded-lg bg-paper hover:bg-stone-200/80 text-stone-700 transition" title="Buka di Drive"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>`
-      : '';
+  listEl.innerHTML = filtered
+    .map((f) => {
+      const icon = getFileIcon(f.name);
+      const openBtn = f.url
+        ? `<a href="${escapeHtml(f.url)}" target="_blank" rel="noopener" class="icon-btn" title="Buka di Drive"><i data-lucide="external-link" style="width:14px;height:14px"></i></a>`
+        : '';
 
-    return `
-      <tr class="hover:bg-paper/70 transition">
-        <td class="py-3 px-4">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 ${meta.cls}">
-              <i data-lucide="${meta.icon}" class="w-4 h-4"></i>
+      return `
+        <tr>
+          <td>
+            <div class="doc-cell">
+              <div class="doc-icon"><i data-lucide="${icon}" style="width:16px;height:16px"></i></div>
+              <span class="doc-name" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>
             </div>
-            <span class="font-semibold text-ink truncate" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>
-          </div>
-        </td>
-        <td class="py-3 px-4">
-          <span class="inline-block text-[11px] font-bold bg-amber-50 text-espresso border border-amber-200 px-2 py-0.5 rounded-md">
-            ${escapeHtml(f.divisi || 'Umum')}
-          </span>
-        </td>
-        <td class="py-3 px-4 text-xs text-stone-500 hidden sm:table-cell whitespace-nowrap">
-          ${escapeHtml(f.updated || '-')} WIB
-        </td>
-        <td class="py-3 px-4 text-xs text-stone-500 hidden md:table-cell whitespace-nowrap">
-          ${formatSize(f.size)}
-        </td>
-        <td class="py-3 px-4 text-right whitespace-nowrap">
-          <div class="inline-flex items-center gap-1.5">
-            ${openBtn}
-            <button type="button" onclick="handleDownload('${escapeJs(f.name)}', '${escapeJs(f.downloadUrl || '')}')" class="inline-flex items-center gap-1 text-xs font-bold bg-ink hover:bg-espresso text-goldSoft px-3 py-1.5 rounded-lg transition">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i> Unduh
-            </button>
-            <button type="button" onclick="openDeleteModal('${escapeJs(f.id)}', '${escapeJs(f.name)}')" class="inline-flex items-center justify-center p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 transition" title="Hapus Dokumen">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </td>
-      </tr>
-    `;
-  }).join('');
+          </td>
+          <td><span class="div-badge">${escapeHtml(f.divisi || 'Umum')}</span></td>
+          <td><span class="meta-text">${escapeHtml(f.updated || '-')} WIB</span></td>
+          <td><span class="meta-text">${formatSize(f.size)}</span></td>
+          <td>
+            <div class="row-actions">
+              ${openBtn}
+              <button type="button" class="icon-btn dl" onclick="handleDownload('${escapeJs(f.name)}', '${escapeJs(f.downloadUrl || '')}')">
+                <i data-lucide="download" style="width:13px;height:13px"></i> Unduh
+              </button>
+              <button type="button" class="icon-btn del" title="Hapus Dokumen" onclick="openDeleteModal('${escapeJs(f.id)}', '${escapeJs(f.name)}')">
+                <i data-lucide="trash-2" style="width:13px;height:13px"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `;
+    })
+    .join('');
 
   refreshIcons();
 }
@@ -366,4 +359,170 @@ const dropZone = document.getElementById('dropZone');
 
 function updateFileLabel(file) {
   const title = document.getElementById('fileLabelTitle');
-  const sub = document.getElementById('fileLabel
+  const sub = document.getElementById('fileLabelSub');
+  if (file) {
+    title.textContent = file.name;
+    sub.textContent = `${formatSize(file.size)} • siap diunggah`;
+  } else {
+    title.textContent = 'Pilih file atau seret ke sini';
+    sub.textContent = 'PDF, DOCX, XLSX, PPTX, JPG, PNG';
+  }
+}
+
+fileInput.addEventListener('change', () => updateFileLabel(fileInput.files[0]));
+['dragenter', 'dragover'].forEach((evt) => {
+  dropZone.addEventListener(evt, (e) => {
+    e.preventDefault();
+    dropZone.classList.add('drag-active');
+  });
+});
+['dragleave', 'drop'].forEach((evt) => {
+  dropZone.addEventListener(evt, (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('drag-active');
+  });
+});
+dropZone.addEventListener('drop', (e) => {
+  const file = e.dataTransfer?.files?.[0];
+  if (file) {
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    fileInput.files = dt.files;
+    updateFileLabel(file);
+  }
+});
+
+function handleDownload(name, downloadUrl) {
+  if (gasUrl && downloadUrl) {
+    window.open(downloadUrl, '_blank', 'noopener');
+    showToast(`Membuka unduhan "${name}"...`, 'success');
+  } else {
+    showToast(`Mengunduh "${name}" (Mode Demo)...`, 'success');
+  }
+}
+
+document.getElementById('uploadForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const file = fileInput.files[0];
+  const divisi = document.getElementById('divisiInput').value;
+  const status = document.getElementById('statusMsg');
+  const uploadBtn = document.getElementById('uploadBtn');
+
+  if (!file) {
+    status.className = 'status-box';
+    status.style.background = '#fef2f2';
+    status.style.borderColor = '#fecaca';
+    status.style.color = '#991b1b';
+    status.textContent = 'Silakan pilih file terlebih dahulu sebelum mengunggah.';
+    showToast('Pilih file terlebih dahulu.', 'error');
+    return;
+  }
+
+  if (gasUrl) {
+    uploadBtn.disabled = true;
+    uploadBtn.innerHTML = '<span>Mengunggah ke Drive...</span>';
+    status.className = 'status-box';
+    status.style.background = '#fef3c7';
+    status.style.borderColor = '#fcd34d';
+    status.style.color = '#78350f';
+    status.textContent = `Mengunggah "${file.name}" ke Google Drive...`;
+
+    const reader = new FileReader();
+    reader.onload = async () => {
+      const base64 = String(reader.result).split(',')[1];
+      try {
+        const data = await fetchGasJson(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'upload',
+            fileName: file.name,
+            mimeType: file.type || 'application/octet-stream',
+            divisi,
+            base64
+          })
+        });
+        if (data.status !== 'ok') throw new Error(data.message || 'Gagal mengunggah ke Drive');
+        document.getElementById('uploadForm').reset();
+        updateFileLabel(null);
+        status.style.background = '#dcfce7';
+        status.style.borderColor = '#86efac';
+        status.style.color = '#14532d';
+        status.textContent = `Berhasil mengunggah "${file.name}" ke Google Drive.`;
+        await fetchFiles();
+        switchTab('daftar');
+        showToast(`Berhasil mengunggah "${file.name}".`, 'success');
+      } catch (err) {
+        status.style.background = '#fef2f2';
+        status.style.borderColor = '#fecaca';
+        status.style.color = '#991b1b';
+        status.textContent = `Gagal unggah: ${err.message}`;
+        showToast(`Gagal unggah: ${err.message}`, 'error');
+      } finally {
+        uploadBtn.disabled = false;
+        uploadBtn.innerHTML = '<i data-lucide="send" style="width:14px;height:14px"></i><span>Unggah ke Google Drive</span>';
+        refreshIcons();
+      }
+    };
+    reader.readAsDataURL(file);
+    return;
+  }
+
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2, '0');
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const yyyy = now.getFullYear();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const min = String(now.getMinutes()).padStart(2, '0');
+
+  allFiles.unshift({
+    id: `doc-${Date.now()}`,
+    name: file.name,
+    divisi,
+    size: file.size || 512000,
+    updated: `${dd}/${mm}/${yyyy} ${hh}:${min}`,
+    url: ''
+  });
+
+  document.getElementById('uploadForm').reset();
+  updateFileLabel(null);
+  status.className = 'status-box';
+  status.style.background = '#dcfce7';
+  status.style.borderColor = '#86efac';
+  status.style.color = '#14532d';
+  status.textContent = `Berhasil menambahkan "${file.name}" ke divisi ${divisi} (Mode Demo).`;
+  syncView();
+  switchTab('daftar');
+  showToast(`Berhasil mengunggah "${file.name}" (Mode Demo).`, 'success');
+});
+
+document.getElementById('searchInput').addEventListener('input', renderFiles);
+document.querySelectorAll('.filter-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    activeDivisi = btn.dataset.divisi;
+    document.querySelectorAll('.filter-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.divisi === activeDivisi);
+    });
+    renderFiles();
+  });
+});
+
+function formatSize(bytes) {
+  if (!bytes) return '0 B';
+  const k = 1024;
+  const sizes = ['B', 'KB', 'MB', 'GB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return `${(bytes / Math.pow(k, i)).toFixed(1)} ${sizes[i]}`;
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function escapeJs(str) {
+  return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
+
+updateConnectionUI();
+refreshIcons();
+fetchFiles();
