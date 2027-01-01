@@ -30,9 +30,7 @@
     };
   </script>
   <style>
-    body {
-      background-color: #f8f6f1;
-    }
+    body { background-color: #f8f6f1; }
     .drop-active {
       border-color: #c89d28 !important;
       background-color: rgba(200, 157, 40, 0.08) !important;
@@ -43,8 +41,7 @@
 </head>
 <body class="text-stone-800 min-h-screen flex flex-col font-sans antialiased">
 
-  <!-- Minimalist Sticky Header -->
-  <header class="sticky top-0 z-30 bg-surface/90 backdrop-blur-md border-b border-stone-200/90">
+  <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-md border-b border-stone-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-9 h-9 rounded-lg overflow-hidden bg-paper border border-stone-200 flex items-center justify-center shrink-0">
@@ -63,16 +60,16 @@
       </div>
 
       <nav class="hidden sm:flex items-center gap-1 border border-stone-200 bg-paper p-1 rounded-xl">
-        <button data-tab="daftar" type="button" class="tab-btn bg-ink text-goldSoft text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
+        <button data-tab="daftar" type="button" class="tab-btn bg-ink text-goldSoft text-xs font-bold px-4 py-1.5 rounded-lg transition">
           Arsip
         </button>
-        <button data-tab="unggah" type="button" class="tab-btn text-stone-600 hover:text-ink text-xs font-semibold px-3.5 py-1.5 rounded-lg transition">
+        <button data-tab="unggah" type="button" class="tab-btn text-stone-700 hover:text-ink hover:bg-white/70 text-xs font-semibold px-4 py-1.5 rounded-lg transition">
           Unggah
         </button>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
-        <span id="clock" class="hidden md:inline-block text-xs font-mono font-semibold text-stone-600 bg-paper border border-stone-200 px-2.5 py-1.5 rounded-lg">
+        <span id="clock" class="hidden md:inline-block text-xs font-mono font-semibold text-stone-700 bg-paper border border-stone-200 px-2.5 py-1.5 rounded-lg">
           00:00:00 WIB
         </span>
         <span id="dateText" class="hidden"></span>
@@ -83,11 +80,11 @@
       </div>
     </div>
 
-    <div class="sm:hidden grid grid-cols-2 border-t border-stone-200/80 bg-surface">
+    <div class="sm:hidden grid grid-cols-2 border-t border-stone-200 bg-surface">
       <button data-tab="daftar" type="button" class="tab-btn-mobile py-2.5 text-xs font-bold text-ink border-b-2 border-ink">
         Arsip
       </button>
-      <button data-tab="unggah" type="button" class="tab-btn-mobile py-2.5 text-xs font-medium text-stone-500 border-b-2 border-transparent">
+      <button data-tab="unggah" type="button" class="tab-btn-mobile py-2.5 text-xs font-medium text-stone-600 border-b-2 border-transparent">
         Unggah
       </button>
     </div>
@@ -95,19 +92,18 @@
 
   <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5 flex-1">
 
-    <!-- Clean Status Strip -->
-    <section class="bg-surface border border-stone-200/90 rounded-2xl px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <div id="connectionBadge" class="inline-flex items-center gap-2 text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full shrink-0">
-          <span id="connectionDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
-          <span id="connectionLabel">Mode Demo</span>
+    <section class="bg-surface border border-stone-200 rounded-2xl px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-3 min-w-0">
+        <div id="connectionBadge" class="inline-flex items-center gap-2 text-[11px] font-bold tracking-wide uppercase text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full shrink-0">
+          <span id="connectionDot" class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          <span id="connectionLabel">Terhubung Google Drive</span>
         </div>
-        <div class="text-xs text-stone-500 truncate">
+        <div class="text-xs text-stone-600">
           Total <strong id="totalCount" class="text-ink font-extrabold">0</strong> dokumen tersimpan
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <button id="goUploadBtn" type="button" class="inline-flex items-center gap-1.5 bg-ink hover:bg-espresso text-goldSoft font-bold text-xs px-3.5 py-2 rounded-xl transition">
           <i data-lucide="plus" class="w-3.5 h-3.5"></i> Unggah
         </button>
@@ -120,7 +116,6 @@
       </div>
     </section>
 
-    <!-- Tab: Arsip -->
     <section id="tab-daftar" class="tab-panel space-y-4">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div id="filterButtons" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
@@ -139,30 +134,30 @@
               id="searchInput"
               type="text"
               placeholder="Cari dokumen..."
-              class="w-full bg-surface border border-stone-200 rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold transition"
+              class="w-full bg-surface border border-stone-200 rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold transition"
             />
           </div>
-          <span id="shownCount" class="shrink-0 text-[11px] font-bold text-stone-600 bg-surface border border-stone-200 px-2.5 py-2 rounded-xl">
+          <span id="shownCount" class="shrink-0 text-[11px] font-bold text-stone-700 bg-surface border border-stone-200 px-3 py-2 rounded-xl">
             0 berkas
           </span>
         </div>
       </div>
 
-      <div class="bg-surface border border-stone-200/90 rounded-2xl overflow-hidden">
+      <div class="bg-surface border border-stone-200 rounded-2xl overflow-hidden">
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
+          <table class="w-full text-left border-collapse table-fixed">
             <thead>
-              <tr class="border-b border-stone-200 text-[11px] font-bold uppercase tracking-wider text-stone-400">
-                <th class="py-3 px-4">Dokumen</th>
-                <th class="py-3 px-4 w-28">Divisi</th>
-                <th class="py-3 px-4 w-44 hidden sm:table-cell">Diubah</th>
-                <th class="py-3 px-4 w-28 hidden md:table-cell">Ukuran</th>
-                <th class="py-3 px-4 w-40 text-right">Aksi</th>
+              <tr class="border-b border-stone-200 bg-paper/60 text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                <th class="py-3 px-4 w-[42%]">Dokumen</th>
+                <th class="py-3 px-4 w-[14%]">Divisi</th>
+                <th class="py-3 px-4 w-[18%] hidden sm:table-cell">Diubah</th>
+                <th class="py-3 px-4 w-[12%] hidden md:table-cell">Ukuran</th>
+                <th class="py-3 px-4 w-[14%] text-right">Aksi</th>
               </tr>
             </thead>
             <tbody id="fileList" class="divide-y divide-stone-100 text-sm">
               <tr>
-                <td colspan="5" class="py-10 px-4 text-center text-sm text-stone-500">Memuat arsip dokumen...</td>
+                <td colspan="5" class="py-12 px-4 text-center text-sm text-stone-500">Memuat arsip dokumen...</td>
               </tr>
             </tbody>
           </table>
@@ -170,16 +165,15 @@
       </div>
     </section>
 
-    <!-- Tab: Unggah -->
     <section id="tab-unggah" class="tab-panel hidden max-w-xl mx-auto">
       <div class="bg-surface border border-stone-200 rounded-2xl p-6 sm:p-7">
         <h2 class="text-base font-extrabold text-ink">Unggah Dokumen</h2>
-        <p id="uploadModeHint" class="text-xs text-stone-500 mt-0.5 mb-5">Mode Demo: berkas akan disimulasikan masuk ke daftar arsip.</p>
+        <p id="uploadModeHint" class="text-xs text-stone-500 mt-0.5 mb-5">Berkas akan langsung diunggah ke folder Google Drive.</p>
 
         <form id="uploadForm" class="space-y-4">
           <div>
             <label for="divisiInput" class="block text-xs font-bold text-stone-700 mb-1.5">Divisi</label>
-            <select id="divisiInput" class="w-full bg-paper border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold">
+            <select id="divisiInput" class="w-full bg-paper border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold">
               <option value="BPH">BPH — Badan Pengurus Harian</option>
               <option value="KAPM">KAPM</option>
               <option value="KPSDM">KPSDM</option>
@@ -213,14 +207,14 @@
     </section>
   </main>
 
-  <footer class="border-t border-stone-200/80 bg-surface py-3.5 text-center text-xs text-stone-500">
+  <footer class="border-t border-stone-200 bg-surface py-3.5 text-center text-xs text-stone-500">
     Kabinet Vyakta Karya • E-Arsip
   </footer>
 
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none px-4 sm:px-0"></div>
 
-  <!-- Delete Modal -->
-  <div id="deleteModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs items-center justify-center p-4">
+  <!-- Modals tetap sama -->
+  <div id="deleteModal" class="fixed inset-0 z-50 hidden bg-black/50 items-center justify-center p-4">
     <div class="bg-surface border border-stone-200 rounded-2xl max-w-sm w-full p-6 shadow-xl">
       <h3 class="text-base font-extrabold text-ink">Hapus Dokumen?</h3>
       <p class="text-sm text-stone-600 mt-1.5">
@@ -233,8 +227,7 @@
     </div>
   </div>
 
-  <!-- GAS Modal -->
-  <div id="gasModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs items-center justify-center p-4">
+  <div id="gasModal" class="fixed inset-0 z-50 hidden bg-black/50 items-center justify-center p-4">
     <div class="bg-surface border border-stone-200 rounded-2xl max-w-lg w-full p-6 shadow-xl">
       <div class="flex items-start justify-between gap-3 mb-4">
         <div>
@@ -253,7 +246,7 @@
             id="gasUrlInput"
             type="url"
             placeholder="https://script.google.com/macros/s/AKfycb.../exec"
-            class="w-full bg-paper border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold"
+            class="w-full bg-paper border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold"
           />
           <p class="text-[11px] text-stone-500 mt-1.5">Key: <code>vk_arsip_gas_url</code> di <code>localStorage</code>.</p>
         </div>
@@ -272,8 +265,7 @@
     </div>
   </div>
 
-  <!-- Code Modal -->
-  <div id="codeModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs items-center justify-center p-4">
+  <div id="codeModal" class="fixed inset-0 z-50 hidden bg-black/50 items-center justify-center p-4">
     <div class="bg-surface border border-stone-200 rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-xl overflow-hidden">
       <div class="flex items-start justify-between gap-3 p-5 border-b border-stone-100">
         <div>
