@@ -165,14 +165,10 @@ function openGasModal() {
   gasTestResult.className = 'status-box hidden';
   gasModal.classList.add('open');
 }
-function closeGasModal() {
-  gasModal.classList.remove('open');
-}
+function closeGasModal() { gasModal.classList.remove('open'); }
 document.getElementById('openGasModalBtn').addEventListener('click', openGasModal);
 document.getElementById('closeGasModalBtn').addEventListener('click', closeGasModal);
-gasModal.addEventListener('click', (e) => {
-  if (e.target === gasModal) closeGasModal();
-});
+gasModal.addEventListener('click', (e) => { if (e.target === gasModal) closeGasModal(); });
 
 document.getElementById('saveGasBtn').addEventListener('click', async () => {
   const candidate = gasUrlInput.value.trim();
@@ -236,9 +232,7 @@ document.getElementById('disconnectGasBtn').addEventListener('click', () => {
 const codeModal = document.getElementById('codeModal');
 document.getElementById('openCodeModalBtn').addEventListener('click', () => codeModal.classList.add('open'));
 document.getElementById('closeCodeModalBtn').addEventListener('click', () => codeModal.classList.remove('open'));
-codeModal.addEventListener('click', (e) => {
-  if (e.target === codeModal) codeModal.classList.remove('open');
-});
+codeModal.addEventListener('click', (e) => { if (e.target === codeModal) codeModal.classList.remove('open'); });
 
 document.getElementById('copyCodeBtn').addEventListener('click', () => {
   const codeText = document.getElementById('gasCodeBlock').textContent;
@@ -266,6 +260,7 @@ function resetFilters() {
 
 async function fetchFiles() {
   const listEl = document.getElementById('fileList');
+  const mobileEl = document.getElementById('mobileFileList');
   if (!gasUrl) {
     if (!allFiles.length) allFiles = [...DEMO_FILES];
     syncView();
@@ -273,6 +268,7 @@ async function fetchFiles() {
   }
 
   listEl.innerHTML = '<tr><td colspan="5" class="empty-state"><strong>Menyinkronkan arsip...</strong><span>Mengambil daftar berkas dari Google Drive.</span></td></tr>';
+  if (mobileEl) mobileEl.innerHTML = '<div class="empty-state"><strong>Menyinkronkan arsip...</strong><span>Mengambil daftar berkas dari Google Drive.</span></div>';
 
   try {
     const validUrl = normalizeGasUrl(gasUrl);
@@ -284,7 +280,9 @@ async function fetchFiles() {
       throw new Error(data.message || 'Respons server tidak valid');
     }
   } catch (err) {
-    listEl.innerHTML = `<tr><td colspan="5" class="empty-state"><strong>Gagal terhubung ke GAS</strong><span>${escapeHtml(err.message)}</span></td></tr>`;
+    const errHtml = `<strong>Gagal terhubung ke GAS</strong><span>${escapeHtml(err.message)}</span>`;
+    listEl.innerHTML = `<tr><td colspan="5" class="empty-state">${errHtml}</td></tr>`;
+    if (mobileEl) mobileEl.innerHTML = `<div class="empty-state">${errHtml}</div>`;
     showToast('Gagal sinkronisasi dengan Google Drive.', 'error');
   }
 }
@@ -307,6 +305,7 @@ function getFileIcon(name) {
 function renderFiles() {
   const query = document.getElementById('searchInput').value.trim().toLowerCase();
   const listEl = document.getElementById('fileList');
+  const mobileEl = document.getElementById('mobileFileList');
 
   const filtered = allFiles.filter((f) => {
     const matchDiv = activeDivisi === 'ALL' || (f.divisi || 'Umum') === activeDivisi;
@@ -317,15 +316,13 @@ function renderFiles() {
   document.getElementById('shownCount').textContent = `${filtered.length} berkas`;
 
   if (filtered.length === 0) {
-    listEl.innerHTML = `
-      <tr>
-        <td colspan="5" class="empty-state">
-          <strong>Tidak ada dokumen ditemukan</strong>
-          <span>Coba ubah kata kunci pencarian atau pilih filter divisi lain.</span>
-          <button type="button" class="btn-ghost" onclick="resetFilters()">Reset Filter</button>
-        </td>
-      </tr>
+    const emptyHtml = `
+      <strong>Tidak ada dokumen ditemukan</strong>
+      <span>Coba ubah kata kunci pencarian atau pilih filter divisi lain.</span>
+      <button type="button" class="btn-ghost" onclick="resetFilters()">Reset Filter</button>
     `;
+    listEl.innerHTML = `<tr><td colspan="5" class="empty-state">${emptyHtml}</td></tr>`;
+    if (mobileEl) mobileEl.innerHTML = `<div class="empty-state">${emptyHtml}</div>`;
     return;
   }
 
@@ -363,6 +360,41 @@ function renderFiles() {
     })
     .join('');
 
+  if (mobileEl) {
+    mobileEl.innerHTML = filtered
+      .map((f) => {
+        const icon = getFileIcon(f.name);
+        const openBtn = f.url
+          ? `<a href="${escapeHtml(f.url)}" target="_blank" rel="noopener" class="icon-btn" title="Buka di Drive"><i data-lucide="external-link" style="width:14px;height:14px"></i></a>`
+          : '';
+
+        return `
+          <div class="doc-card">
+            <div class="doc-card-top">
+              <div class="doc-icon"><i data-lucide="${icon}" style="width:16px;height:16px"></i></div>
+              <span class="doc-name" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>
+            </div>
+            <div class="doc-card-meta">
+              <span class="div-badge">${escapeHtml(f.divisi || 'Umum')}</span>
+              <span>${escapeHtml(f.updated || '-')} WIB</span>
+              <span>•</span>
+              <span>${formatSize(f.size)}</span>
+            </div>
+            <div class="doc-card-actions">
+              ${openBtn}
+              <button type="button" class="icon-btn dl" onclick="handleDownload('${escapeJs(f.name)}', '${escapeJs(f.downloadUrl || '')}')">
+                <i data-lucide="download" style="width:13px;height:13px"></i> Unduh
+              </button>
+              <button type="button" class="icon-btn del" title="Hapus Dokumen" onclick="openDeleteModal('${escapeJs(f.id)}', '${escapeJs(f.name)}')">
+                <i data-lucide="trash-2" style="width:13px;height:13px"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
   refreshIcons();
 }
 
@@ -383,16 +415,10 @@ function updateFileLabel(file) {
 
 fileInput.addEventListener('change', () => updateFileLabel(fileInput.files[0]));
 ['dragenter', 'dragover'].forEach((evt) => {
-  dropZone.addEventListener(evt, (e) => {
-    e.preventDefault();
-    dropZone.classList.add('drag-active');
-  });
+  dropZone.addEventListener(evt, (e) => { e.preventDefault(); dropZone.classList.add('drag-active'); });
 });
 ['dragleave', 'drop'].forEach((evt) => {
-  dropZone.addEventListener(evt, (e) => {
-    e.preventDefault();
-    dropZone.classList.remove('drag-active');
-  });
+  dropZone.addEventListener(evt, (e) => { e.preventDefault(); dropZone.classList.remove('drag-active'); });
 });
 dropZone.addEventListener('drop', (e) => {
   const file = e.dataTransfer?.files?.[0];
