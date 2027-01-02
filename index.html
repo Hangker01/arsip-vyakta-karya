@@ -95,7 +95,7 @@
     <aside class="relative ml-auto w-72 max-w-[85vw] h-full bg-cream-50 shadow-2xl p-5 flex flex-col gap-5">
       <div class="flex items-center justify-between border-b border-cream-200 pb-3">
         <span class="font-bold text-lg text-brown-700">Menu Arsip</span>
-        <button id="btnCloseMenu" class="p-1.5 rounded-lg hover:bg-cream-200 text-brown-700">
+        <button id="btnCloseMenu" class="p-1.5 rounded-lg hover:bg-cream-200 text-brown-700" aria-label="Tutup menu">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -143,13 +143,13 @@
   <!-- Main Container -->
   <main class="w-full max-w-6xl mx-auto px-4 md:px-6 py-5 md:py-8 flex-1">
 
-    <!-- Hero Banner (Rapi di Laptop & Mobile) -->
+    <!-- Hero Banner -->
     <section class="relative rounded-3xl bg-gradient-to-br from-[#F3E2CE] via-[#F7ECDF] to-[#EBD3B8] border border-cream-200 p-5 sm:p-6 md:p-8 lg:p-10 mb-6 overflow-hidden shadow-sm">
       <div class="pointer-events-none absolute -left-12 -bottom-12 w-48 h-48 rounded-full bg-brown-500/15"></div>
       <div class="pointer-events-none absolute -right-10 -top-12 w-56 h-56 rounded-full bg-brown-500/15"></div>
 
-      <div class="relative z-10 flex flex-col md:flex-row items-center md:items-center justify-between gap-6 lg:gap-8">
-        <!-- Foto Utama (fotbarhima.png) -->
+      <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 lg:gap-8">
+        <!-- Foto Utama -->
         <div class="shrink-0 w-full max-w-[380px] sm:max-w-[420px] md:w-[340px] lg:w-[400px]">
           <div class="w-full aspect-[3/2] rounded-2xl bg-[#FAF6F1] border border-cream-300/80 p-1.5 shadow-sm overflow-hidden">
             <img
@@ -187,7 +187,6 @@
             <div class="w-12 h-1 bg-brown-500 rounded-full mt-3 mx-auto md:mx-0"></div>
           </div>
 
-          <!-- Tombol Sync & Menu Garis Tiga Desktop -->
           <div class="hidden md:flex items-center justify-end gap-2.5 shrink-0 self-start lg:self-center">
             <button
               id="btnSyncDesktop"
@@ -264,7 +263,7 @@
     <div class="bg-cream-50 w-full max-w-md rounded-3xl border border-cream-200 shadow-2xl overflow-hidden">
       <div class="px-6 py-4 bg-cream-100 border-b border-cream-200 flex items-center justify-between">
         <h2 class="text-lg font-bold text-brown-700">Unggah Dokumen Baru</h2>
-        <button id="btnCloseUpload" class="p-1.5 rounded-lg hover:bg-cream-200 text-brown-700">
+        <button id="btnCloseUpload" class="p-1.5 rounded-lg hover:bg-cream-200 text-brown-700" aria-label="Tutup modal unggah">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -312,7 +311,7 @@
     <div class="bg-cream-50 w-full max-w-md rounded-3xl border border-cream-200 shadow-2xl overflow-hidden">
       <div class="px-6 py-4 bg-cream-100 border-b border-cream-200 flex items-center justify-between">
         <h2 class="text-lg font-bold text-brown-700">Pengaturan Google Apps Script</h2>
-        <button id="btnCloseGas" class="p-1.5 rounded-lg hover:bg-cream-200 text-brown-700">
+        <button id="btnCloseGas" class="p-1.5 rounded-lg hover:bg-cream-200 text-brown-700" aria-label="Tutup pengaturan GAS">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -369,7 +368,7 @@
           <h2 class="text-lg font-bold text-brown-700">Kode Google Apps Script (Code.gs)</h2>
           <p class="text-xs text-brown-600/80">Salin ke Apps Script → Deploy Web App (Anyone) → Atur Folder ID di Pengaturan GAS.</p>
         </div>
-        <button id="btnCloseCodeGs" class="p-1.5 rounded-lg hover:bg-cream-200 text-brown-700">
+        <button id="btnCloseCodeGs" class="p-1.5 rounded-lg hover:bg-cream-200 text-brown-700" aria-label="Tutup modal kode">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
