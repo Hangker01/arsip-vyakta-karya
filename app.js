@@ -123,54 +123,12 @@ function jsonResponse(obj) {
 }`;
 
 const DEMO_DOCUMENTS = [
-  {
-    id: "doc-1",
-    name: "Laporan Kegiatan 2026.pdf",
-    division: "BPH",
-    size: 2457600,
-    date: "2026-12-12T14:30:00",
-    url: "#",
-  },
-  {
-    id: "doc-2",
-    name: "Proposal Program Kerja.docx",
-    division: "KAPM",
-    size: 1126400,
-    date: "2026-12-10T09:15:00",
-    url: "#",
-  },
-  {
-    id: "doc-3",
-    name: "Data Anggota.xlsx",
-    division: "KPSDM",
-    size: 250880,
-    date: "2026-12-08T16:45:00",
-    url: "#",
-  },
-  {
-    id: "doc-4",
-    name: "Notulen Rapat Desember.pdf",
-    division: "BPH",
-    size: 1003520,
-    date: "2026-12-05T20:00:00",
-    url: "#",
-  },
-  {
-    id: "doc-5",
-    name: "Surat Undangan Kegiatan.docx",
-    division: "Umum",
-    size: 626688,
-    date: "2026-12-01T10:20:00",
-    url: "#",
-  },
-  {
-    id: "doc-6",
-    name: "Dokumentasi Kegiatan.jpg",
-    division: "Medinfo",
-    size: 1887436,
-    date: "2026-11-28T13:10:00",
-    url: "#",
-  },
+  { id: "doc-1", name: "Laporan Kegiatan 2026.pdf", division: "BPH", size: 2457600, date: "2026-12-12T14:30:00", url: "#" },
+  { id: "doc-2", name: "Proposal Program Kerja.docx", division: "KAPM", size: 1126400, date: "2026-12-10T09:15:00", url: "#" },
+  { id: "doc-3", name: "Data Anggota.xlsx", division: "KPSDM", size: 250880, date: "2026-12-08T16:45:00", url: "#" },
+  { id: "doc-4", name: "Notulen Rapat Desember.pdf", division: "BPH", size: 1003520, date: "2026-12-05T20:00:00", url: "#" },
+  { id: "doc-5", name: "Surat Undangan Kegiatan.docx", division: "Umum", size: 626688, date: "2026-12-01T10:20:00", url: "#" },
+  { id: "doc-6", name: "Dokumentasi Kegiatan.jpg", division: "Medinfo", size: 1887436, date: "2026-11-28T13:10:00", url: "#" },
 ];
 
 let state = {
@@ -229,6 +187,10 @@ const el = {
   toastMessage: document.getElementById("toastMessage"),
 };
 
+function on(node, event, handler) {
+  if (node) node.addEventListener(event, handler);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   updateStatusUI();
   bindEvents();
@@ -248,154 +210,145 @@ function updateStatusUI() {
 }
 
 function bindEvents() {
-  if (el.searchInput) {
-    el.searchInput.addEventListener("input", (e) => {
-      state.searchQuery = e.target.value.toLowerCase().trim();
-      state.currentPage = 1;
-      renderDocuments();
-    });
-  }
+  on(el.searchInput, "input", (e) => {
+    state.searchQuery = e.target.value.toLowerCase().trim();
+    state.currentPage = 1;
+    renderDocuments();
+  });
 
-  if (el.btnOpenUpload) el.btnOpenUpload.addEventListener("click", openUploadModal);
-  if (el.btnUploadMobile) {
-    el.btnUploadMobile.addEventListener("click", () => {
-      closeDrawer();
-      openUploadModal();
-    });
-  }
-  if (el.btnCloseUpload) el.btnCloseUpload.addEventListener("click", closeUploadModal);
-  if (el.btnCancelUpload) el.btnCancelUpload.addEventListener("click", closeUploadModal);
-  if (el.uploadFile) {
-    el.uploadFile.addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (el.fileLabel) {
-        el.fileLabel.textContent = file
-          ? `${file.name} (${formatFileSize(file.size)})`
-          : "Klik untuk pilih file (PDF, DOCX, XLSX, JPG, PNG)";
-      }
-    });
-  }
-  if (el.uploadForm) el.uploadForm.addEventListener("submit", handleUpload);
+  on(el.btnOpenUpload, "click", openUploadModal);
+  on(el.btnUploadMobile, "click", () => {
+    closeDrawer();
+    openUploadModal();
+  });
+  on(el.btnCloseUpload, "click", closeUploadModal);
+  on(el.btnCancelUpload, "click", closeUploadModal);
+  on(el.uploadFile, "change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (el.fileLabel) {
+      el.fileLabel.textContent = file
+        ? `${file.name} (${formatFileSize(file.size)})`
+        : "Klik untuk pilih file (PDF, DOCX, XLSX, JPG, PNG)";
+    }
+  });
+  on(el.uploadForm, "submit", handleUpload);
 
-  if (el.btnSyncDesktop) el.btnSyncDesktop.addEventListener("click", () => loadDocuments(true));
-  if (el.btnSyncMobile) {
-    el.btnSyncMobile.addEventListener("click", () => {
-      closeDrawer();
-      loadDocuments(true);
-    });
-  }
+  on(el.btnSyncDesktop, "click", () => loadDocuments(true));
+  on(el.btnSyncMobile, "click", () => {
+    closeDrawer();
+    loadDocuments(true);
+  });
 
-  if (el.btnOpenMenu && el.mobileDrawer) {
-    el.btnOpenMenu.addEventListener("click", () => el.mobileDrawer.classList.remove("hidden"));
-  }
-  if (el.btnOpenMenuDesktop && el.mobileDrawer) {
-    el.btnOpenMenuDesktop.addEventListener("click", () => el.mobileDrawer.classList.remove("hidden"));
-  }
-  if (el.btnCloseMenu) el.btnCloseMenu.addEventListener("click", closeDrawer);
-  if (el.drawerBackdrop) el.drawerBackdrop.addEventListener("click", closeDrawer);
+  on(el.btnOpenMenu, "click", () => el.mobileDrawer && el.mobileDrawer.classList.remove("hidden"));
+  on(el.btnOpenMenuDesktop, "click", () => el.mobileDrawer && el.mobileDrawer.classList.remove("hidden"));
+  on(el.btnCloseMenu, "click", closeDrawer);
+  on(el.drawerBackdrop, "click", closeDrawer);
 
-  if (el.btnOpenGasSettings && el.gasModal) {
-    el.btnOpenGasSettings.addEventListener("click", () => {
-      closeDrawer();
-      if (el.gasUrlInput) el.gasUrlInput.value = APPS_SCRIPT_URL;
-      if (el.gasFolderIdInput) el.gasFolderIdInput.value = DRIVE_FOLDER_ID;
-      if (el.gasPinInput) el.gasPinInput.value = "";
+  on(el.btnOpenGasSettings, "click", () => {
+    closeDrawer();
+    if (el.gasUrlInput) el.gasUrlInput.value = APPS_SCRIPT_URL;
+    if (el.gasFolderIdInput) el.gasFolderIdInput.value = DRIVE_FOLDER_ID;
+    if (el.gasPinInput) el.gasPinInput.value = "";
+    if (el.gasModal) {
       el.gasModal.classList.remove("hidden");
       el.gasModal.classList.add("flex");
-    });
-  }
-  if (el.btnCloseGas && el.gasModal) {
-    el.btnCloseGas.addEventListener("click", () => {
+    }
+  });
+
+  on(el.btnCloseGas, "click", () => {
+    if (el.gasModal) {
       el.gasModal.classList.add("hidden");
       el.gasModal.classList.remove("flex");
-    });
-  }
-  if (el.gasForm && el.gasModal) {
-    el.gasForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const newUrl = el.gasUrlInput ? el.gasUrlInput.value.trim() : "";
-      const newFolderId = el.gasFolderIdInput ? el.gasFolderIdInput.value.trim() : "";
-      const pin = el.gasPinInput ? el.gasPinInput.value.trim() : "";
+    }
+  });
 
-      APPS_SCRIPT_URL = newUrl;
-      DRIVE_FOLDER_ID = newFolderId;
+  on(el.gasForm, "submit", async (e) => {
+    e.preventDefault();
+    const newUrl = el.gasUrlInput ? el.gasUrlInput.value.trim() : "";
+    const newFolderId = el.gasFolderIdInput ? el.gasFolderIdInput.value.trim() : "";
+    const pin = el.gasPinInput ? el.gasPinInput.value.trim() : "";
 
-      if (newUrl) localStorage.setItem("vyakta_gas_url", newUrl);
-      else localStorage.removeItem("vyakta_gas_url");
+    APPS_SCRIPT_URL = newUrl;
+    DRIVE_FOLDER_ID = newFolderId;
 
-      if (newFolderId) localStorage.setItem("vyakta_folder_id", newFolderId);
-      else localStorage.removeItem("vyakta_folder_id");
+    if (newUrl) localStorage.setItem("vyakta_gas_url", newUrl);
+    else localStorage.removeItem("vyakta_gas_url");
 
-      state.isDemo = !APPS_SCRIPT_URL;
-      updateStatusUI();
+    if (newFolderId) localStorage.setItem("vyakta_folder_id", newFolderId);
+    else localStorage.removeItem("vyakta_folder_id");
+
+    state.isDemo = !APPS_SCRIPT_URL;
+    updateStatusUI();
+    if (el.gasModal) {
       el.gasModal.classList.add("hidden");
       el.gasModal.classList.remove("flex");
+    }
 
-      if (APPS_SCRIPT_URL && newFolderId) {
-        try {
-          const res = await fetch(APPS_SCRIPT_URL, {
-            method: "POST",
-            body: JSON.stringify({ action: "setFolder", folderId: newFolderId, pin }),
-          });
-          const data = await res.json();
-          if (data.status !== "ok") {
-            showToast(`Folder GAS gagal disimpan: ${data.message}`, true);
-            return;
-          }
-          showToast("URL & Folder ID GAS tersimpan!");
-        } catch (err) {
-          showToast(`Gagal menyimpan Folder ID: ${err.message}`, true);
+    if (APPS_SCRIPT_URL && newFolderId) {
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "setFolder", folderId: newFolderId, pin }),
+        });
+        const data = await res.json();
+        if (data.status !== "ok") {
+          showToast(`Folder GAS gagal disimpan: ${data.message}`, true);
           return;
         }
-      } else {
-        showToast(state.isDemo ? "Beralih ke Mode Demo (Lokal)." : "URL GAS disimpan!");
+        showToast("URL & Folder ID GAS tersimpan!");
+      } catch (err) {
+        showToast(`Gagal menyimpan Folder ID: ${err.message}`, true);
+        return;
       }
+    } else {
+      showToast(state.isDemo ? "Beralih ke Mode Demo (Lokal)." : "URL GAS disimpan!");
+    }
 
-      loadDocuments(true);
-    });
-  }
-  if (el.btnResetGas && el.gasModal) {
-    el.btnResetGas.addEventListener("click", () => {
-      if (el.gasUrlInput) el.gasUrlInput.value = "";
-      if (el.gasFolderIdInput) el.gasFolderIdInput.value = "";
-      if (el.gasPinInput) el.gasPinInput.value = "";
-      APPS_SCRIPT_URL = "";
-      DRIVE_FOLDER_ID = "";
-      localStorage.removeItem("vyakta_gas_url");
-      localStorage.removeItem("vyakta_folder_id");
-      state.isDemo = true;
-      updateStatusUI();
+    loadDocuments(true);
+  });
+
+  on(el.btnResetGas, "click", () => {
+    if (el.gasUrlInput) el.gasUrlInput.value = "";
+    if (el.gasFolderIdInput) el.gasFolderIdInput.value = "";
+    if (el.gasPinInput) el.gasPinInput.value = "";
+    APPS_SCRIPT_URL = "";
+    DRIVE_FOLDER_ID = "";
+    localStorage.removeItem("vyakta_gas_url");
+    localStorage.removeItem("vyakta_folder_id");
+    state.isDemo = true;
+    updateStatusUI();
+    if (el.gasModal) {
       el.gasModal.classList.add("hidden");
       el.gasModal.classList.remove("flex");
-      showToast("Kembali ke Mode Demo (Lokal).");
-      loadDocuments();
-    });
-  }
+    }
+    showToast("Kembali ke Mode Demo (Lokal).");
+    loadDocuments();
+  });
 
-  if (el.btnOpenCodeGs && el.codeGsModal) {
-    el.btnOpenCodeGs.addEventListener("click", () => {
-      closeDrawer();
-      if (el.codeGsContent) el.codeGsContent.textContent = CODE_GS_TEMPLATE;
+  on(el.btnOpenCodeGs, "click", () => {
+    closeDrawer();
+    if (el.codeGsContent) el.codeGsContent.textContent = CODE_GS_TEMPLATE;
+    if (el.codeGsModal) {
       el.codeGsModal.classList.remove("hidden");
       el.codeGsModal.classList.add("flex");
-    });
-  }
-  if (el.btnCloseCodeGs && el.codeGsModal) {
-    el.btnCloseCodeGs.addEventListener("click", () => {
+    }
+  });
+
+  on(el.btnCloseCodeGs, "click", () => {
+    if (el.codeGsModal) {
       el.codeGsModal.classList.add("hidden");
       el.codeGsModal.classList.remove("flex");
-    });
-  }
-  if (el.btnCopyCodeGs) {
-    el.btnCopyCodeGs.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(CODE_GS_TEMPLATE);
-        showToast("Kode Code.gs berhasil disalin!");
-      } catch {
-        showToast("Gagal menyalin otomatis, silakan blok & copy manual.", true);
-      }
-    });
-  }
+    }
+  });
+
+  on(el.btnCopyCodeGs, "click", async () => {
+    try {
+      await navigator.clipboard.writeText(CODE_GS_TEMPLATE);
+      showToast("Kode Code.gs berhasil disalin!");
+    } catch {
+      showToast("Gagal menyalin otomatis, silakan blok & copy manual.", true);
+    }
+  });
 }
 
 function closeDrawer() {
@@ -615,11 +568,11 @@ window.changePage = function (page) {
 
 async function handleUpload(e) {
   e.preventDefault();
-  const file = el.uploadFile.files[0];
+  const file = el.uploadFile && el.uploadFile.files ? el.uploadFile.files[0] : null;
   if (!file) return showToast("Pilih file terlebih dahulu.", true);
 
-  const division = el.uploadDivision.value;
-  const rawCustom = el.uploadName.value.trim();
+  const division = el.uploadDivision ? el.uploadDivision.value : "Umum";
+  const rawCustom = el.uploadName ? el.uploadName.value.trim() : "";
   const originalExt = file.name.includes(".") ? file.name.split(".").pop() : "";
   const fileName = rawCustom
     ? rawCustom.includes(".") || !originalExt
@@ -627,8 +580,10 @@ async function handleUpload(e) {
       : `${rawCustom}.${originalExt}`
     : file.name || `dokumen-${Date.now()}`;
 
-  el.btnSubmitUpload.disabled = true;
-  el.btnSubmitUpload.textContent = "Mengunggah...";
+  if (el.btnSubmitUpload) {
+    el.btnSubmitUpload.disabled = true;
+    el.btnSubmitUpload.textContent = "Mengunggah...";
+  }
 
   try {
     if (state.isDemo) {
@@ -668,8 +623,10 @@ async function handleUpload(e) {
   } catch (err) {
     showToast(`Gagal unggah: ${err.message}`, true);
   } finally {
-    el.btnSubmitUpload.disabled = false;
-    el.btnSubmitUpload.textContent = "Simpan & Unggah";
+    if (el.btnSubmitUpload) {
+      el.btnSubmitUpload.disabled = false;
+      el.btnSubmitUpload.textContent = "Simpan & Unggah";
+    }
   }
 }
 
