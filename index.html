@@ -3,425 +3,392 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>E-Arsip • Kabinet Vyakta Karya</title>
-  <link rel="icon" type="image/jpeg" href="logo.jpeg" />
+  <title>Arsip Dokumen - Kabinet Vyakta Karya</title>
+  <link rel="icon" type="image/jpeg" href="./logo.jpeg" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
           },
           colors: {
-            vkDark: '#1f1208',
-            vkBrown: '#3b2210',
-            vkGold: '#d4af37',
-            vkGoldSoft: '#f5e6b3',
-            vkCream: '#faf7f2'
-          }
-        }
-      }
+            cream: {
+              50: '#FDF8F3',
+              100: '#F6ECE1',
+              200: '#EAD8C5',
+              300: '#DCC0A3',
+            },
+            brown: {
+              500: '#8C5832',
+              600: '#6B3E21',
+              700: '#532F18',
+              800: '#3D2211',
+            },
+          },
+        },
+      },
     };
   </script>
   <style>
     body {
-      background-color: #faf7f2;
-      background-image:
-        radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.14) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(59, 34, 16, 0.08) 0px, transparent 50%);
+      background-color: #FDF8F3;
+      color: #3D2211;
     }
-    .drop-active {
-      border-color: #d4af37 !important;
-      background-color: rgba(212, 175, 55, 0.1) !important;
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
   </style>
 </head>
-<body class="text-stone-800 min-h-screen flex flex-col font-sans antialiased">
+<body class="min-h-screen flex flex-col relative overflow-x-hidden">
 
-  <header class="sticky top-0 z-30 bg-vkDark/95 backdrop-blur-md border-b border-vkGold/20 text-white shadow-lg">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <!-- Ganti src="logo.jpeg" sesuai nama file logomu; fallback otomatis ke SVG -->
-        <div
-          title="Kabinet Vyakta Karya"
-          class="w-11 h-11 rounded-2xl overflow-hidden bg-[#f4efe6] ring-2 ring-vkGold/70 shadow-md flex items-center justify-center shrink-0"
-        >
-          <img
-            src="logo.jpeg"
-            alt="Logo Kabinet Vyakta Karya"
-            class="w-full h-full object-cover object-top scale-125"
-            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-          />
-          <svg viewBox="0 0 80 80" class="hidden w-9 h-9 text-vkDark" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Emblem Vyakta Karya">
-            <path d="M12 60c9-4 19-4 28 1 9-5 19-5 28-1v7c-9-4-19-4-28 1-9-5-19-5-28-1v-7Z" fill="#1f1208" fill-opacity="0.08" />
-            <path d="M40 61v7" />
-            <path d="M16 57c8-3 16-3 24 1 8-4 16-4 24-1" stroke-width="1.6" />
-            <path d="M40 58V32" stroke-width="2.2" />
-            <path d="M22 40c5 0 6 12 10 12 3 0 5-9 6-14" stroke-width="2.1" />
-            <path d="M44 37v15m0-8l12-10m-9 6l10 11" stroke-width="2.1" />
-            <path d="M40 32c-2-8-10-12-16-12 2 8 8 12 16 12Z" fill="#d4af37" fill-opacity="0.28" />
-            <path d="M40 32c2-8 10-12 16-12-2 8-8 12-16 12Z" fill="#d4af37" fill-opacity="0.28" />
-            <path d="M40 24c-6-5-7-12 0-16 7 4 6 11 0 16Z" fill="#3b2210" fill-opacity="0.18" />
-            <path d="M29 22c-6-1-10-5-10-10 6 1 10 5 10 10Z" fill="#d4af37" fill-opacity="0.35" />
-            <path d="M51 22c6-1 10-5 10-10-6 1-10 5-10 10Z" fill="#d4af37" fill-opacity="0.35" />
-            <circle cx="31" cy="29" r="2.2" fill="#d4af37" stroke="none" />
-            <circle cx="49" cy="29" r="2.2" fill="#d4af37" stroke="none" />
-          </svg>
-        </div>
+  <!-- Dekorasi Wave Bawah -->
+  <div class="pointer-events-none fixed bottom-0 left-0 right-0 -z-10 overflow-hidden">
+    <svg viewBox="0 0 1440 120" class="w-full h-16 md:h-24" preserveAspectRatio="none">
+      <path fill="#EAD8C5" fill-opacity="0.6" d="M0,64L80,74.7C160,85,320,107,480,101.3C640,96,800,64,960,53.3C1120,43,1280,53,1360,58.7L1440,64L1440,120L0,120Z"></path>
+      <path fill="#8C5832" fill-opacity="0.18" d="M0,96L60,85.3C120,75,240,53,360,58.7C480,64,600,96,720,106.7C840,117,960,107,1080,90.7C1200,75,1320,53,1380,42.7L1440,32L1440,120L0,120Z"></path>
+    </svg>
+  </div>
 
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-base font-extrabold tracking-wide uppercase truncate">Kabinet Vyakta Karya</h1>
-            <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-vkGold/20 text-vkGoldSoft border border-vkGold/40">
-              E-Arsip
-            </span>
-          </div>
-          <p class="text-[11px] text-amber-100/70 truncate">Manifestasi Kreativitas, Wujud Nyata Karya</p>
+  <!-- Navbar Mobile -->
+  <header class="sticky top-0 z-30 bg-cream-50/95 backdrop-blur border-b border-cream-200 px-4 py-2.5 flex items-center justify-between md:hidden">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="relative w-10 h-10 shrink-0">
+        <img
+          src="./logo.jpeg"
+          alt="Logo Kabinet Vyakta Karya"
+          class="w-10 h-10 rounded-full object-cover border border-cream-200 shadow-xs"
+          onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+        />
+        <div class="hidden w-10 h-10 rounded-full bg-brown-600 text-cream-50 flex items-center justify-center font-extrabold text-sm shadow-xs">
+          VK
         </div>
       </div>
-
-      <nav class="hidden sm:flex items-center bg-white/10 p-1 rounded-xl border border-white/10">
-        <button data-tab="daftar" class="tab-btn flex items-center gap-1.5 bg-vkGold text-vkDark font-bold text-xs px-4 py-2 rounded-lg transition">
-          <i data-lucide="folder-archive" class="w-3.5 h-3.5"></i> Daftar Arsip
-        </button>
-        <button data-tab="unggah" class="tab-btn flex items-center gap-1.5 text-amber-100/80 hover:text-white font-semibold text-xs px-4 py-2 rounded-lg transition">
-          <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> Unggah
-        </button>
-      </nav>
-
-      <div class="text-right shrink-0">
-        <div id="clock" class="text-sm sm:text-base font-bold font-mono text-vkGoldSoft tracking-wider leading-none">00:00:00 WIB</div>
-        <div id="dateText" class="text-[10px] text-amber-100/65 mt-1 hidden sm:block">Memuat tanggal...</div>
+      <span class="h-5 w-px bg-brown-600/25 shrink-0" aria-hidden="true"></span>
+      <div class="leading-tight truncate">
+        <p class="font-bold text-brown-700 text-[15px] tracking-tight truncate">Vyakta Karya</p>
+        <p class="text-[11px] text-brown-600/75 font-medium truncate">Arsip Dokumen</p>
       </div>
     </div>
-
-    <div class="sm:hidden grid grid-cols-2 border-t border-white/10 bg-vkBrown/70">
-      <button data-tab="daftar" class="tab-btn-mobile py-2.5 text-xs font-bold text-vkGoldSoft border-b-2 border-vkGold flex items-center justify-center gap-1.5 transition">
-        <i data-lucide="folder-archive" class="w-3.5 h-3.5"></i> Daftar Arsip
-      </button>
-      <button data-tab="unggah" class="tab-btn-mobile py-2.5 text-xs font-medium text-amber-100/70 border-b-2 border-transparent flex items-center justify-center gap-1.5 transition">
-        <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> Unggah
-      </button>
-    </div>
+    <button
+      id="btnOpenMenu"
+      class="w-10 h-10 rounded-xl text-brown-700 hover:bg-cream-100 active:scale-95 flex items-center justify-center transition shrink-0"
+      aria-label="Buka menu"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
   </header>
 
-  <main class="max-w-6xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
-    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-vkDark via-vkBrown to-[#5a3518] text-white p-6 sm:p-8 shadow-xl">
-      <div class="absolute -right-16 -top-16 w-60 h-60 rounded-full bg-vkGold/20 blur-3xl pointer-events-none"></div>
-      <div class="absolute -left-12 -bottom-16 w-52 h-52 rounded-full bg-amber-500/10 blur-2xl pointer-events-none"></div>
-
-      <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div class="space-y-2.5 max-w-xl">
-          <div id="connectionBadge" class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-amber-200 bg-white/10 border border-white/15 px-3 py-1 rounded-full">
-            <span id="connectionDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-            <span id="connectionLabel">Mode Demo (Belum Terhubung)</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
-            Arsip Dokumen<br class="hidden sm:block" /> Kabinet Vyakta Karya
-          </h2>
-          <p class="text-xs sm:text-sm text-amber-100/75 leading-relaxed">
-            Pusat penyimpanan dan pengunduhan berkas resmi organisasi secara cepat, rapi, dan terorganisir berdasarkan divisi.
-          </p>
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            <button id="openGasModalBtn" type="button" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-amber-100 text-xs font-semibold px-3.5 py-2 rounded-xl border border-white/15 transition">
-              <i data-lucide="settings" class="w-3.5 h-3.5"></i> Pengaturan GAS
-            </button>
-            <button id="openCodeModalBtn" type="button" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-amber-100 text-xs font-semibold px-3.5 py-2 rounded-xl border border-white/15 transition">
-              <i data-lucide="code-2" class="w-3.5 h-3.5"></i> Kode Code.gs
-            </button>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap sm:flex-nowrap items-stretch gap-3">
-          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl px-5 py-3.5 min-w-[136px]">
-            <p class="text-[10px] uppercase tracking-widest text-amber-100/70 font-semibold">Total Arsip</p>
-            <p id="totalCount" class="text-3xl font-extrabold text-vkGoldSoft mt-0.5 leading-tight">0</p>
-            <p class="text-[11px] text-amber-100/65">berkas aktif</p>
-          </div>
-          <div class="flex flex-col gap-2 justify-center">
-            <button id="goUploadBtn" type="button" class="flex items-center justify-center gap-2 bg-vkGold hover:bg-amber-300 text-vkDark font-bold text-xs px-5 py-3 rounded-xl shadow-md transition">
-              <i data-lucide="plus-circle" class="w-4 h-4"></i> + Unggah Arsip
-            </button>
-            <button id="refreshBtn" type="button" class="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs px-5 py-2.5 rounded-xl border border-white/15 transition">
-              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sinkronkan
-            </button>
-          </div>
-        </div>
+  <!-- Sidebar Drawer (Menu Garis Tiga) -->
+  <div id="mobileDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="drawerBackdrop" class="absolute inset-0 bg-brown-800/40 backdrop-blur-xs"></div>
+    <aside class="relative ml-auto w-72 max-w-[85vw] h-full bg-cream-50 shadow-2xl p-5 flex flex-col gap-5">
+      <div class="flex items-center justify-between border-b border-cream-200 pb-3">
+        <span class="font-bold text-lg text-brown-700">Menu Arsip</span>
+        <button id="btnCloseMenu" class="p-1.5 rounded-lg hover:bg-cream-200 text-brown-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
       </div>
-    </section>
+      <div class="flex flex-col gap-2">
+        <button id="btnSyncMobile" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-cream-100 text-brown-700 font-semibold text-sm hover:bg-cream-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Sinkronisasi Drive
+        </button>
+        <button id="btnUploadMobile" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-brown-600 text-cream-50 font-semibold text-sm hover:bg-brown-700 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          Unggah Dokumen
+        </button>
 
-    <section id="tab-daftar" class="tab-panel space-y-5">
-      <div class="bg-white/90 backdrop-blur-sm border border-stone-200/80 rounded-2xl p-3.5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div id="filterButtons" class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
-          <button data-divisi="ALL" class="filter-btn shrink-0 bg-vkDark text-vkGoldSoft text-xs font-bold px-3.5 py-2 rounded-xl transition">Semua</button>
-          <button data-divisi="BPH" class="filter-btn shrink-0 bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold px-3.5 py-2 rounded-xl transition">BPH</button>
-          <button data-divisi="KAPM" class="filter-btn shrink-0 bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold px-3.5 py-2 rounded-xl transition">KAPM</button>
-          <button data-divisi="KPSDM" class="filter-btn shrink-0 bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold px-3.5 py-2 rounded-xl transition">KPSDM</button>
-          <button data-divisi="Medinfo" class="filter-btn shrink-0 bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold px-3.5 py-2 rounded-xl transition">Medinfo</button>
-          <button data-divisi="Umum" class="filter-btn shrink-0 bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold px-3.5 py-2 rounded-xl transition">Umum</button>
-        </div>
+        <div class="h-px bg-cream-200 my-1"></div>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-brown-500/80 px-1">Integrasi Drive</p>
 
-        <div class="flex items-center gap-2 lg:w-80">
-          <div class="relative flex-1">
-            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input
-              id="searchInput"
-              type="text"
-              placeholder="Cari nama dokumen..."
-              class="w-full bg-stone-50 border border-stone-200 rounded-xl pl-10 pr-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-vkGold/50 focus:border-vkGold transition"
+        <button id="btnOpenGasSettings" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-cream-100 text-brown-700 font-semibold text-sm hover:bg-cream-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Pengaturan GAS
+        </button>
+
+        <button id="btnOpenCodeGs" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-cream-100 text-brown-700 font-semibold text-sm hover:bg-cream-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+          Kode Code.gs
+        </button>
+      </div>
+      <div class="mt-auto text-xs text-brown-600/80 border-t border-cream-200 pt-3">
+        <p id="modeBadgeMobile" class="font-semibold">Status: Mode Demo</p>
+        <p class="mt-1">Kabinet Vyakta Karya &copy; 2027</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Main Container -->
+  <main class="w-full max-w-6xl mx-auto px-4 md:px-6 py-5 md:py-8 flex-1">
+
+    <!-- Hero Banner (Rapi di Laptop & Mobile) -->
+    <section class="relative rounded-3xl bg-gradient-to-br from-[#F3E2CE] via-[#F7ECDF] to-[#EBD3B8] border border-cream-200 p-5 sm:p-6 md:p-8 lg:p-10 mb-6 overflow-hidden shadow-sm">
+      <div class="pointer-events-none absolute -left-12 -bottom-12 w-48 h-48 rounded-full bg-brown-500/15"></div>
+      <div class="pointer-events-none absolute -right-10 -top-12 w-56 h-56 rounded-full bg-brown-500/15"></div>
+
+      <div class="relative z-10 flex flex-col md:flex-row items-center md:items-center justify-between gap-6 lg:gap-8">
+        <!-- Foto Utama (fotbarhima.png) -->
+        <div class="shrink-0 w-full max-w-[380px] sm:max-w-[420px] md:w-[340px] lg:w-[400px]">
+          <div class="w-full aspect-[3/2] rounded-2xl bg-[#FAF6F1] border border-cream-300/80 p-1.5 shadow-sm overflow-hidden">
+            <img
+              src="./fotbarhima.png"
+              alt="Foto Pengurus HIMA Kabinet Vyakta Karya"
+              loading="eager"
+              decoding="async"
+              class="w-full h-full object-cover object-top rounded-xl"
+              onerror="this.classList.add('hidden'); document.getElementById('heroFolderFallback').classList.remove('hidden');"
             />
-          </div>
-          <span id="shownCount" class="shrink-0 text-[11px] font-bold bg-amber-50 text-vkBrown border border-amber-200/80 px-2.5 py-2 rounded-xl whitespace-nowrap">
-            0 berkas
-          </span>
-        </div>
-      </div>
-
-      <div id="fileList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div class="col-span-full bg-white border border-stone-200 rounded-2xl p-10 text-center text-sm text-stone-500">
-          Memuat arsip dokumen...
-        </div>
-      </div>
-    </section>
-
-    <section id="tab-unggah" class="tab-panel hidden max-w-2xl mx-auto">
-      <div class="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-sm">
-        <div class="flex items-center gap-3 mb-6">
-          <div class="w-11 h-11 rounded-2xl bg-amber-50 border border-amber-200 text-vkBrown flex items-center justify-center shrink-0">
-            <i data-lucide="cloud-upload" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h2 class="text-lg font-extrabold text-stone-900">Unggah Dokumen Baru</h2>
-            <p id="uploadModeHint" class="text-xs text-stone-500">Mode Demo: berkas akan disimulasikan masuk ke daftar arsip.</p>
+            <div id="heroFolderFallback" class="hidden w-full h-full flex items-center justify-center bg-cream-50/90 rounded-xl">
+              <svg class="w-16 h-16 md:w-20 md:h-20 text-brown-600" viewBox="0 0 64 64" fill="none">
+                <path d="M8 18C8 14.6863 10.6863 12 14 12H25L30 18H50C53.3137 18 56 20.6863 56 24V46C56 49.3137 53.3137 52 50 52H14C10.6863 52 8 49.3137 8 46V18Z" fill="#C79667"/>
+                <rect x="15" y="16" width="32" height="24" rx="3" fill="#FFFDF9" stroke="#6B3E21" stroke-width="2"/>
+                <path d="M21 23H41M21 29H36M21 35H32" stroke="#8C5832" stroke-width="2" stroke-linecap="round"/>
+                <path d="M6 28C6 25.7909 7.79086 24 10 24H54C56.2091 24 58 25.7909 58 28L55 48C54.6 50.3 52.6 52 50.2 52H13.8C11.4 52 9.4 50.3 9 48L6 28Z" fill="#8C5832"/>
+              </svg>
+            </div>
           </div>
         </div>
 
-        <form id="uploadForm" class="space-y-5">
-          <div>
-            <label for="divisiInput" class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">Pilih Divisi</label>
-            <select id="divisiInput" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-vkGold/50 focus:border-vkGold">
-              <option value="BPH">BPH — Badan Pengurus Harian</option>
-              <option value="KAPM">KAPM</option>
-              <option value="KPSDM">KPSDM</option>
-              <option value="Medinfo">Medinfo</option>
-              <option value="Umum">Umum</option>
-            </select>
+        <!-- Judul & Aksi Desktop -->
+        <div class="flex-1 w-full flex flex-col lg:flex-row lg:items-center justify-between gap-5 text-center md:text-left">
+          <div class="min-w-0">
+            <div class="hidden md:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cream-50/90 border border-cream-200 text-xs font-semibold text-brown-600 mb-2.5">
+              <span class="w-2 h-2 rounded-full bg-amber-500" id="statusDot"></span>
+              <span id="modeBadge">Mode Demo (Lokal)</span>
+            </div>
+            <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-brown-700 tracking-tight leading-tight">
+              Arsip Dokumen
+            </h1>
+            <p class="text-sm md:text-base text-brown-700/80 mt-2 font-medium max-w-md mx-auto md:mx-0">
+              Simpan dan akses dokumen penting Kabinet Vyakta Karya dengan mudah.
+            </p>
+            <div class="w-12 h-1 bg-brown-500 rounded-full mt-3 mx-auto md:mx-0"></div>
           </div>
 
-          <div>
-            <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">File Dokumen</label>
-            <label
-              id="dropZone"
-              for="fileInput"
-              class="flex flex-col items-center justify-center border-2 border-dashed border-stone-300 bg-stone-50/70 hover:bg-amber-50/40 hover:border-vkGold rounded-2xl p-8 text-center cursor-pointer transition"
+          <!-- Tombol Sync & Menu Garis Tiga Desktop -->
+          <div class="hidden md:flex items-center justify-end gap-2.5 shrink-0 self-start lg:self-center">
+            <button
+              id="btnSyncDesktop"
+              class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-cream-50/95 hover:bg-white border border-cream-300 text-brown-700 text-sm font-semibold shadow-xs transition whitespace-nowrap"
             >
-              <div class="w-12 h-12 rounded-full bg-white shadow-sm border border-stone-200 flex items-center justify-center text-vkBrown mb-3">
-                <i data-lucide="file-plus-2" class="w-5 h-5"></i>
-              </div>
-              <p id="fileLabelTitle" class="text-sm font-bold text-stone-800">Klik untuk pilih file atau seret ke sini</p>
-              <p id="fileLabelSub" class="text-xs text-stone-500 mt-1">Mendukung PDF, DOCX, XLSX, PPTX, JPG, PNG</p>
-              <input id="fileInput" type="file" class="hidden" />
-            </label>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              Sinkronisasi
+            </button>
+            <button
+              id="btnOpenMenuDesktop"
+              class="w-11 h-11 rounded-full bg-cream-50/95 hover:bg-white border border-cream-300 text-brown-700 shadow-xs flex items-center justify-center transition shrink-0"
+              aria-label="Menu"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
           </div>
-
-          <button id="uploadBtn" type="submit" class="w-full flex items-center justify-center gap-2 bg-vkDark hover:bg-vkBrown text-vkGoldSoft font-bold text-sm px-5 py-3.5 rounded-xl shadow-md transition">
-            <i data-lucide="send" class="w-4 h-4"></i>
-            <span>Unggah ke Google Drive</span>
-          </button>
-        </form>
-
-        <div id="statusMsg" class="hidden mt-4 text-sm rounded-xl px-4 py-3 border"></div>
+        </div>
       </div>
     </section>
+
+    <!-- Search Bar & Tombol Unggah -->
+    <section class="flex flex-col md:flex-row gap-3 mb-5">
+      <div class="relative flex-1">
+        <svg class="w-5 h-5 text-brown-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Cari dokumen berdasarkan nama atau divisi..."
+          class="w-full pl-12 pr-4 py-3 rounded-full bg-white border border-cream-200 text-brown-800 placeholder-brown-500/60 focus:outline-none focus:ring-2 focus:ring-brown-500/40 focus:border-brown-500 shadow-xs text-sm md:text-base transition"
+        />
+      </div>
+      <button
+        id="btnOpenUpload"
+        class="w-full md:w-auto px-6 py-3 rounded-full bg-brown-600 hover:bg-brown-700 active:scale-[0.99] text-cream-50 font-semibold text-sm md:text-base flex items-center justify-center gap-2 shadow-sm transition shrink-0"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+        </svg>
+        Unggah Dokumen
+      </button>
+    </section>
+
+    <!-- Filter Divisi -->
+    <section class="mb-6">
+      <div id="divisionFilters" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+    </section>
+
+    <!-- Grid Kartu Dokumen -->
+    <section id="documentGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8"></section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-14 px-4 bg-white/70 rounded-3xl border border-dashed border-cream-300">
+      <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-cream-100 flex items-center justify-center text-brown-500">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-brown-700">Dokumen tidak ditemukan</h3>
+      <p class="text-sm text-brown-600/80 mt-1">Coba ubah kata kunci pencarian atau pilih filter divisi lainnya.</p>
+    </div>
+
+    <!-- Pagination -->
+    <nav id="pagination" class="flex items-center justify-center gap-2 pb-10"></nav>
   </main>
 
-  <footer class="border-t border-stone-200/80 bg-white/70 backdrop-blur-sm py-4 text-center text-xs text-stone-500">
-    Kabinet Vyakta Karya • Sistem E-Arsip Terintegrasi Google Drive
-  </footer>
-
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none px-4 sm:px-0"></div>
-
-  <div id="deleteModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm items-center justify-center p-4">
-    <div class="bg-white border border-stone-200 rounded-3xl max-w-sm w-full p-6 shadow-2xl">
-      <div class="w-11 h-11 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mb-3">
-        <i data-lucide="trash-2" class="w-5 h-5"></i>
-      </div>
-      <h3 class="text-base font-extrabold text-stone-900">Hapus Dokumen?</h3>
-      <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
-        Berkas <span id="deleteFileName" class="font-bold text-stone-900"></span> akan dipindahkan ke sampah Google Drive.
-      </p>
-      <div class="flex justify-end gap-2 mt-6">
-        <button id="cancelDeleteBtn" type="button" class="text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-stone-700 px-4 py-2.5 rounded-xl transition">
-          Batal
-        </button>
-        <button id="confirmDeleteBtn" type="button" class="text-xs font-bold bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded-xl transition">
-          Ya, Hapus
+  <!-- Modal Unggah Dokumen -->
+  <div id="uploadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brown-800/50 backdrop-blur-xs">
+    <div class="bg-cream-50 w-full max-w-md rounded-3xl border border-cream-200 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-cream-100 border-b border-cream-200 flex items-center justify-between">
+        <h2 class="text-lg font-bold text-brown-700">Unggah Dokumen Baru</h2>
+        <button id="btnCloseUpload" class="p-1.5 rounded-lg hover:bg-cream-200 text-brown-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
         </button>
       </div>
+      <form id="uploadForm" class="p-6 space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-brown-700 mb-1.5">Divisi</label>
+          <select id="uploadDivision" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-200 text-brown-800 text-sm focus:outline-none focus:ring-2 focus:ring-brown-500/40">
+            <option value="BPH">BPH</option>
+            <option value="KAPM">KAPM</option>
+            <option value="KPSDM">KPSDM</option>
+            <option value="Medinfo">Medinfo</option>
+            <option value="Umum">Umum</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-brown-700 mb-1.5">Nama Dokumen (opsional)</label>
+          <input id="uploadName" type="text" placeholder="Kosongkan untuk pakai nama file asli" class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-200 text-brown-800 text-sm focus:outline-none focus:ring-2 focus:ring-brown-500/40" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-brown-700 mb-1.5">Pilih File</label>
+          <label for="uploadFile" class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-cream-300 rounded-2xl bg-white hover:bg-cream-100/50 cursor-pointer transition px-4 text-center">
+            <svg class="w-8 h-8 text-brown-500 mb-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+            <span id="fileLabel" class="text-sm font-medium text-brown-600">Klik untuk pilih file (PDF, DOCX, XLSX, JPG, PNG)</span>
+            <input id="uploadFile" type="file" class="hidden" required />
+          </label>
+        </div>
+        <div class="pt-2 flex gap-2.5">
+          <button type="button" id="btnCancelUpload" class="flex-1 py-2.5 rounded-full bg-cream-100 hover:bg-cream-200 text-brown-700 font-semibold text-sm transition">
+            Batal
+          </button>
+          <button type="submit" id="btnSubmitUpload" class="flex-1 py-2.5 rounded-full bg-brown-600 hover:bg-brown-700 text-cream-50 font-semibold text-sm transition">
+            Simpan & Unggah
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <div id="gasModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm items-center justify-center p-4">
-    <div class="bg-white border border-stone-200 rounded-3xl max-w-lg w-full p-6 shadow-2xl">
-      <div class="flex items-start justify-between gap-3 mb-4">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-amber-50 border border-amber-200 text-vkBrown flex items-center justify-center shrink-0">
-            <i data-lucide="plug-zap" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h3 class="text-base font-extrabold text-stone-900">Pengaturan Koneksi GAS</h3>
-            <p class="text-xs text-stone-500">Hubungkan web ini ke Web App Google Apps Script.</p>
-          </div>
-        </div>
-        <button id="closeGasModalBtn" type="button" class="text-stone-400 hover:text-stone-700 p-1.5 rounded-lg transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
+  <!-- Modal Pengaturan GAS -->
+  <div id="gasModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brown-800/50 backdrop-blur-xs">
+    <div class="bg-cream-50 w-full max-w-md rounded-3xl border border-cream-200 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-cream-100 border-b border-cream-200 flex items-center justify-between">
+        <h2 class="text-lg font-bold text-brown-700">Pengaturan Google Apps Script</h2>
+        <button id="btnCloseGas" class="p-1.5 rounded-lg hover:bg-cream-200 text-brown-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
         </button>
       </div>
-
-      <div class="space-y-4">
+      <form id="gasForm" class="p-6 space-y-4">
         <div>
-          <label for="gasUrlInput" class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">URL Web App Google Apps Script</label>
+          <label class="block text-sm font-semibold text-brown-700 mb-1.5">URL Web App GAS (/exec)</label>
           <input
             id="gasUrlInput"
             type="url"
-            placeholder="https://script.google.com/macros/s/AKfycb.../exec"
-            class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-vkGold/50 focus:border-vkGold"
+            placeholder="https://script.google.com/macros/s/.../exec"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-200 text-brown-800 text-sm focus:outline-none focus:ring-2 focus:ring-brown-500/40"
           />
-          <p class="text-[11px] text-stone-500 mt-1.5">Disimpan di browser menggunakan <code>localStorage</code> dengan key <code>vk_arsip_gas_url</code>.</p>
         </div>
-
-        <div id="gasTestResult" class="hidden text-xs rounded-xl px-3.5 py-2.5 border font-medium"></div>
-
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-2">
-          <button id="disconnectGasBtn" type="button" class="text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-stone-700 px-4 py-2.5 rounded-xl transition">
-            Putuskan / Mode Demo
+        <div>
+          <label class="block text-sm font-semibold text-brown-700 mb-1.5">ID Folder Google Drive (opsional)</label>
+          <input
+            id="gasFolderIdInput"
+            type="text"
+            placeholder="Contoh: 1AbCdEfGhIjKlMnOpQrStUvWxYz"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-200 text-brown-800 text-sm focus:outline-none focus:ring-2 focus:ring-brown-500/40"
+          />
+          <p class="text-xs text-brown-600/80 mt-1">
+            Disimpan ke Script Properties GAS saat klik Simpan. Kosongkan URL untuk <b>Mode Demo</b>.
+          </p>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-brown-700 mb-1.5">PIN Admin (jika diaktifkan di Code.gs)</label>
+          <input
+            id="gasPinInput"
+            type="password"
+            placeholder="Kosongkan jika tanpa PIN"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-200 text-brown-800 text-sm focus:outline-none focus:ring-2 focus:ring-brown-500/40"
+          />
+        </div>
+        <div class="pt-2 flex gap-2.5">
+          <button type="button" id="btnResetGas" class="px-4 py-2.5 rounded-full bg-cream-100 hover:bg-cream-200 text-brown-700 font-semibold text-sm transition">
+            Mode Demo
           </button>
-          <button id="saveGasBtn" type="button" class="flex items-center justify-center gap-2 text-xs font-bold bg-vkDark hover:bg-vkBrown text-vkGoldSoft px-5 py-2.5 rounded-xl shadow transition">
-            <i data-lucide="save" class="w-3.5 h-3.5"></i> Simpan &amp; Sinkronkan
+          <button type="submit" class="flex-1 py-2.5 rounded-full bg-brown-600 hover:bg-brown-700 text-cream-50 font-semibold text-sm transition">
+            Simpan & Hubungkan
           </button>
         </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Kode Code.gs -->
+  <div id="codeGsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brown-800/50 backdrop-blur-xs">
+    <div class="bg-cream-50 w-full max-w-2xl rounded-3xl border border-cream-200 shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div class="px-6 py-4 bg-cream-100 border-b border-cream-200 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-brown-700">Kode Google Apps Script (Code.gs)</h2>
+          <p class="text-xs text-brown-600/80">Salin ke Apps Script → Deploy Web App (Anyone) → Atur Folder ID di Pengaturan GAS.</p>
+        </div>
+        <button id="btnCloseCodeGs" class="p-1.5 rounded-lg hover:bg-cream-200 text-brown-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-4 overflow-y-auto flex-1 bg-[#2B1B12]">
+        <pre id="codeGsContent" class="text-xs leading-relaxed text-[#F6ECE1] font-mono whitespace-pre-wrap break-words"></pre>
+      </div>
+      <div class="px-6 py-3.5 bg-cream-100 border-t border-cream-200 flex justify-end gap-2">
+        <button id="btnCopyCodeGs" class="px-5 py-2 rounded-full bg-brown-600 hover:bg-brown-700 text-cream-50 font-semibold text-sm transition">
+          Salin Kode
+        </button>
       </div>
     </div>
   </div>
 
-  <div id="codeModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm items-center justify-center p-4">
-    <div class="bg-white border border-stone-200 rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="flex items-start justify-between gap-3 p-5 sm:p-6 border-b border-stone-100">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-amber-50 border border-amber-200 text-vkBrown flex items-center justify-center shrink-0">
-            <i data-lucide="code-2" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h3 class="text-base font-extrabold text-stone-900">Panduan &amp; Kode Code.gs</h3>
-            <p class="text-xs text-stone-500">Langkah deploy backend Google Drive di script.google.com</p>
-          </div>
-        </div>
-        <button id="closeCodeModalBtn" type="button" class="text-stone-400 hover:text-stone-700 p-1.5 rounded-lg transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <div class="p-5 sm:p-6 overflow-y-auto space-y-4">
-        <ol class="text-xs text-stone-700 space-y-1.5 list-decimal list-inside bg-vkCream border border-stone-200 rounded-2xl p-4">
-          <li>Buka <strong>script.google.com</strong> dan buat proyek baru, lalu tempel kode <code>Code.gs</code> di bawah.</li>
-          <li>Ganti <code>DRIVE_FOLDER_ID</code> dengan ID folder Google Drive tempat menyimpan arsip.</li>
-          <li>Klik <strong>Deploy → New deployment → Web app</strong>.</li>
-          <li>Atur <em>Execute as</em>: <strong>Me</strong>, dan <em>Who has access</em>: <strong>Anyone</strong>, lalu klik Deploy.</li>
-          <li>Salin URL Web App yang muncul, lalu tempel di menu <strong>Pengaturan GAS</strong>.</li>
-        </ol>
-
-        <div class="relative">
-          <div class="flex items-center justify-between bg-vkDark text-amber-100/85 px-4 py-2 rounded-t-2xl text-[11px] font-mono">
-            <span>Code.gs</span>
-            <button id="copyCodeBtn" type="button" class="inline-flex items-center gap-1.5 bg-vkGold hover:bg-amber-300 text-vkDark font-sans font-bold text-[11px] px-3 py-1 rounded-lg transition">
-              <i data-lucide="copy" class="w-3 h-3"></i> Salin Kode
-            </button>
-          </div>
-          <pre id="gasCodeBlock" class="bg-stone-900 text-stone-100 text-[11px] leading-relaxed p-4 rounded-b-2xl overflow-x-auto font-mono">const DRIVE_FOLDER_ID = 'GANTI_DENGAN_ID_FOLDER_DRIVE';
-
-function doGet(e) {
-  const action = (e &amp;&amp; e.parameter &amp;&amp; e.parameter.action) || 'list';
-  if (action === 'list') {
-    return listFiles();
-  }
-  return jsonResponse({ status: 'error', message: 'Action tidak dikenal' });
-}
-
-function doPost(e) {
-  try {
-    const data = JSON.parse(e.postData.contents);
-    if (data.action === 'upload') {
-      return uploadFile(data);
-    } else if (data.action === 'delete') {
-      return deleteFile(data.id);
-    }
-    return jsonResponse({ status: 'error', message: 'Action tidak valid' });
-  } catch (err) {
-    return jsonResponse({ status: 'error', message: err.toString() });
-  }
-}
-
-function listFiles() {
-  const folder = DriveApp.getFolderById(DRIVE_FOLDER_ID);
-  const files = folder.getFiles();
-  const result = [];
-
-  while (files.hasNext()) {
-    const file = files.next();
-    result.push({
-      id: file.getId(),
-      name: file.getName(),
-      mimeType: file.getMimeType(),
-      size: file.getSize(),
-      url: file.getUrl(),
-      downloadUrl: file.getDownloadUrl(),
-      updated: Utilities.formatDate(file.getLastUpdated(), 'Asia/Jakarta', 'dd/MM/yyyy HH:mm'),
-      divisi: file.getDescription() || 'Umum'
-    });
-  }
-
-  result.sort((a, b) => b.updated.localeCompare(a.updated));
-  return jsonResponse({ status: 'ok', files: result });
-}
-
-function uploadFile(data) {
-  const folder = DriveApp.getFolderById(DRIVE_FOLDER_ID);
-  const decoded = Utilities.base64Decode(data.base64);
-  const blob = Utilities.newBlob(decoded, data.mimeType || 'application/octet-stream', data.fileName);
-  const file = folder.createFile(blob);
-
-  if (data.divisi) {
-    file.setDescription(data.divisi);
-  }
-  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-
-  return jsonResponse({
-    status: 'ok',
-    id: file.getId(),
-    name: file.getName(),
-    url: file.getUrl(),
-    downloadUrl: file.getDownloadUrl()
-  });
-}
-
-function deleteFile(fileId) {
-  const file = DriveApp.getFileById(fileId);
-  file.setTrashed(true);
-  return jsonResponse({ status: 'ok', message: 'Dokumen dipindahkan ke sampah' });
-}
-
-function jsonResponse(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
-}</pre>
-        </div>
-      </div>
-    </div>
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-brown-800 text-cream-50 text-sm font-medium shadow-xl">
+    <span id="toastMessage">Berhasil!</span>
   </div>
 
   <script src="app.js"></script>
